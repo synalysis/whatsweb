@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Here Too</string>
+    <string name="app_name" translatable="false">ChatMate</string>
 
-    <string name="welcome_kicker" translatable="false">Here Too</string>
+    <string name="welcome_kicker" translatable="false">ChatMate</string>
     <string name="welcome_title">A quieter companion</string>
     <string name="welcome_body">Read and reply through WhatsApp Web, in a layout made for a phone rather than a desktop window.</string>
     <string name="welcome_point_link_title">Link a device</string>
@@ -10,9 +10,9 @@
     <string name="welcome_point_layout_title">One column</string>
     <string name="welcome_point_layout_body">The chat list and the open conversation take turns filling the screen. On a tablet you can turn that off and keep both.</string>
     <string name="welcome_point_privacy_title">Nothing extra is added</string>
-    <string name="welcome_point_privacy_body">There is no Here Too account and no analytics. Messages still go through WhatsApp, which is a proprietary service.</string>
+    <string name="welcome_point_privacy_body">There is no ChatMate account and no analytics. Messages still go through WhatsApp, which is a proprietary service.</string>
     <string name="welcome_continue">Open the companion</string>
-    <string name="welcome_disclaimer">Here Too is free software. It is not WhatsApp, and it is not affiliated with WhatsApp LLC.</string>
+    <string name="welcome_disclaimer">ChatMate is free software. It is not WhatsApp, and it is not affiliated with WhatsApp LLC.</string>
 
     <string name="title_link">Link a device</string>
     <string name="title_chats">Chats</string>
@@ -45,7 +45,7 @@
     <string name="share_dismiss">Dismiss</string>
     <string name="share_copied">Copied</string>
     <string name="share_saved">Saved the shared file to Downloads. Attach it from the chat.</string>
-    <string name="share_saved_private">Saved the shared file in Here Too\'s folder.</string>
+    <string name="share_saved_private">Saved the shared file in ChatMate\'s folder.</string>
     <string name="share_failed">Couldn\'t keep that shared file.</string>
 
     <string name="settings_title">Settings</string>
@@ -62,13 +62,13 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="pref_lock">App lock</string>
-    <string name="pref_lock_hint">Ask for this device\'s lock when Here Too comes back to the foreground.</string>
+    <string name="pref_lock_hint">Ask for this device\'s lock when ChatMate comes back to the foreground.</string>
     <string name="pref_secure">Hide from recents</string>
     <string name="pref_secure_hint">Blank the recent-apps preview and block screenshots.</string>
     <string name="pref_links">Open WhatsApp links here</string>
-    <string name="pref_links_hint">Handle wa.me and chat links in Here Too.</string>
+    <string name="pref_links_hint">Handle wa.me and chat links in ChatMate.</string>
     <string name="links_heading">Accounts</string>
-    <string name="links_hint">Each account keeps its own linked session. Switching reloads Here Too.</string>
+    <string name="links_hint">Each account keeps its own linked session. Switching reloads ChatMate.</string>
     <string name="link_main">Main</string>
     <string name="link_add">Add an account</string>
     <string name="link_add_title">Name this account</string>
@@ -80,9 +80,9 @@
     <string name="link_rename_confirm">Rename</string>
     <string name="link_remove">Remove this account</string>
     <string name="link_remove_title">Remove this account?</string>
-    <string name="link_remove_body">This signs out this account and removes it from Here Too. Your other accounts stay paired.</string>
+    <string name="link_remove_body">This signs out this account and removes it from ChatMate. Your other accounts stay paired.</string>
     <string name="link_remove_confirm">Remove</string>
-    <string name="link_limit">Here Too already has as many accounts as it can keep.</string>
+    <string name="link_limit">ChatMate already has as many accounts as it can keep.</string>
     <string name="link_needs_android">Another account needs Android 9 or newer.</string>
     <string name="session_clear">Clear this link</string>
     <string name="session_clear_title">Clear this link?</string>
@@ -95,7 +95,7 @@
     <string name="about_disclaimer">Independent of WhatsApp. The page itself is the official WhatsApp Web companion.</string>
     <string name="about_notifications">Background alerts are not available. This app does not run WhatsApp\'s push service.</string>
 
-    <string name="lock_title">Unlock Here Too</string>
+    <string name="lock_title">Unlock ChatMate</string>
     <string name="lock_subtitle">Confirm it\'s you to show the companion.</string>
     <string name="lock_button">Unlock</string>
     <string name="lock_unavailable">This device can\'t confirm a lock, so app lock was turned off.</string>
@@ -103,7 +103,7 @@
 
     <string name="download_started">Download started</string>
     <string name="download_saved">Saved to Downloads</string>
-    <string name="download_saved_private">Saved in Here Too\'s folder</string>
+    <string name="download_saved_private">Saved in ChatMate\'s folder</string>
     <string name="download_failed">Couldn\'t save that file</string>
     <string name="download_too_large">That file is too large to save from the page</string>
     <string name="no_browser">No browser is available for that link</string>

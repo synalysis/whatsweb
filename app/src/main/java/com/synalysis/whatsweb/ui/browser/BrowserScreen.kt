@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Settings
@@ -153,11 +154,15 @@ fun BrowserScreen(
             }
             if (state.linked == false && !hintDismissed) {
                 Surface(color = MaterialTheme.colorScheme.primaryContainer) {
-                    Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Row(
+                        modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
                             stringResource(R.string.link_hint),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.weight(1f),
                         )
                         TextButton(onClick = { hintDismissed = true }) {
                             Text(stringResource(R.string.link_hint_dismiss))
@@ -279,20 +284,24 @@ fun BrowserScreen(
                         }
                     }
                 }
-                IconButton(
-                    onClick = onOpenSettings,
+                Surface(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(
                             top = (8f + (prefs.textZoom - 100) * 0.33f).dp,
                             end = 4.dp,
                         ),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    shadowElevation = 1.dp,
                 ) {
-                    Icon(
-                        Icons.Filled.Settings,
-                        stringResource(R.string.cd_settings),
-                        modifier = Modifier.size((24f * prefs.textZoom / 100f).dp),
-                    )
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            Icons.Filled.Settings,
+                            stringResource(R.string.cd_settings),
+                            modifier = Modifier.size((24f * prefs.textZoom / 100f).dp),
+                        )
+                    }
                 }
                 if (state.onCall) {
                     CallSoundButton(

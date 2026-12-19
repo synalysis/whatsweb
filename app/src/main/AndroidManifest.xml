@@ -77,7 +77,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Off until the person opts in, so Here Too does not claim wa.me links by surprise. -->
+        <!-- Off until the person opts in, so ChatMate does not claim wa.me links by surprise. -->
         <activity-alias
             android:name=".LinkAlias"
             android:enabled="false"

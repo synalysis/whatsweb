@@ -7,15 +7,15 @@ Categories:
   - Messaging
 
 License: GPL-3.0-or-later
-AuthorName: Here Too contributors
+AuthorName: ChatMate contributors
 
 SourceCode: https://github.com/synalysis/whatsweb
 IssueTracker: https://github.com/synalysis/whatsweb/issues
 Changelog: https://github.com/synalysis/whatsweb/releases
 
-Name: Here Too
-AutoName: Here Too
-Summary: When you want your WhatsApp chats on this phone or tablet too
+Name: ChatMate
+AutoName: ChatMate
+Summary: When you want your WhatsApp chats on this phone or tablet
 
 RepoType: git
 Repo: https://github.com/synalysis/whatsweb.git

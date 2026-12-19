@@ -47,7 +47,8 @@
     "  min-width: 0 !important;",
     "  width: 100% !important;",
     "}",
-    "[data-testid='conversation-header'] [data-whatsweb-hide-call] {",
+    "[data-testid='conversation-header'] [data-whatsweb-hide-call],",
+    "[data-testid='conversation-header'] [data-whatsweb-hide-list] {",
     "  display: none !important;",
     "}",
     "html[data-whatsweb='phone'] [data-testid='chatlist-header'][data-whatsweb-nav] {",
@@ -87,6 +88,23 @@
     "}",
     "html[data-whatsweb='phone'] [data-testid='drawer-middle'],",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='drawer-left'] {",
+    "  display: none !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='drawer-fullscreen'] {",
+    "  left: 0 !important;",
+    "  right: 0 !important;",
+    "  width: 100% !important;",
+    "  max-width: none !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='status-header'] {",
+    "  width: 56px !important;",
+    "  height: 56px !important;",
+    "  min-width: 56px !important;",
+    "  overflow: hidden !important;",
+    "  border-radius: 28px !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='status-header'] [data-testid='my-status'],",
+    "html[data-whatsweb='phone'] [data-testid='status-header'] [data-testid='status-no-updates'] {",
     "  display: none !important;",
     "}",
     "html[data-whatsweb='phone'][data-opening] [data-whatsweb-role='chat'],",
@@ -236,7 +254,7 @@
     "}",
     "[data-whatsweb-quiet-room] {",
     "  box-sizing: border-box !important;",
-    "  padding-right: 12px !important;",
+    "  padding-right: 52px !important;",
     "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-back-room] {",
     "  margin-left: 32px !important;",
@@ -323,6 +341,23 @@
     "  box-sizing: border-box !important;",
     "  width: auto !important;",
     "  max-width: calc(100% - 32px) !important;",
+    "}",
+    "html[data-whatsweb-login='1'] [data-testid='link_device_landing_get_started_link'],",
+    "html[data-whatsweb-login='1'] [data-testid='link_device_landing_get_started_link'] *,",
+    "html[data-whatsweb-login='1'] [data-testid='link_device_qr_phone_number_link'],",
+    "html[data-whatsweb-login='1'] [data-testid='link_device_qr_phone_number_link'] * {",
+    "  white-space: nowrap !important;",
+    "}",
+    "html[data-whatsweb-login='1'] [data-whatsweb-login-footer] {",
+    "  display: flex !important;",
+    "  flex-wrap: wrap !important;",
+    "  justify-content: center !important;",
+    "  align-items: center !important;",
+    "  width: 100% !important;",
+    "  max-width: 100% !important;",
+    "  box-sizing: border-box !important;",
+    "  column-gap: 16px !important;",
+    "  row-gap: 6px !important;",
     "}"
   ].join("\n");
   document.documentElement.appendChild(style);
@@ -434,6 +469,8 @@
     el.style.transform = "";
     clearInline(el);
     el.style.maxWidth = "";
+    el.style.paddingBottom = "";
+    el.style.boxSizing = "";
   }
 
   function fitLogin() {
@@ -467,6 +504,85 @@
     current.style.minWidth = "0px";
     current.style.width = "100%";
     current.style.maxWidth = "100%";
+    current.style.boxSizing = "border-box";
+    current.style.paddingBottom = "28px";
+  }
+
+  function fitLoginCard(login) {
+    if (!login) return;
+    var kids = login.children;
+    for (var i = 0; i < kids.length; i++) {
+      var kid = kids[i];
+      kid.dataset.whatswebLoginCard = "1";
+      kid.style.width = "100%";
+      kid.style.maxWidth = "100%";
+      kid.style.minWidth = "0px";
+      kid.style.boxSizing = "border-box";
+      kid.style.paddingLeft = "16px";
+      kid.style.paddingRight = "16px";
+    }
+    var blocks = login.querySelectorAll("div");
+    var limit = Math.min(blocks.length, 80);
+    var available = Math.max(0, window.innerWidth - 32);
+    for (var j = 0; j < limit; j++) {
+      var el = blocks[j];
+      var rect = el.getBoundingClientRect();
+      if (rect.width < 180 || rect.height < 40) continue;
+      if (rect.width + 24 < available) {
+        el.dataset.whatswebLoginCard = "1";
+        el.style.maxWidth = "100%";
+        el.style.minWidth = "0px";
+        el.style.boxSizing = "border-box";
+      }
+    }
+  }
+
+  function fitLoginFooter() {
+    var start = document.querySelector("[data-testid='link_device_landing_get_started_link']");
+    if (!start) {
+      clearLoginFooter();
+      return;
+    }
+    start.style.whiteSpace = "nowrap";
+    start.style.flexShrink = "0";
+    var row = start.parentElement;
+    for (var i = 0; i < 6 && row && row !== document.body; i++) {
+      var style = window.getComputedStyle(row);
+      if (style.display === "flex" && style.flexDirection.indexOf("row") === 0 && row.children.length >= 2) {
+        row.dataset.whatswebLoginFooter = "1";
+        row.style.flexWrap = "wrap";
+        row.style.justifyContent = "center";
+        row.style.alignItems = "center";
+        row.style.width = "100%";
+        row.style.maxWidth = "100%";
+        row.style.boxSizing = "border-box";
+        return;
+      }
+      row = row.parentElement;
+    }
+  }
+
+  function clearLoginFooter() {
+    var rows = document.querySelectorAll("[data-whatsweb-login-footer]");
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].style.flexWrap = "";
+      rows[i].style.justifyContent = "";
+      rows[i].style.alignItems = "";
+      rows[i].style.width = "";
+      rows[i].style.maxWidth = "";
+      rows[i].style.boxSizing = "";
+      delete rows[i].dataset.whatswebLoginFooter;
+    }
+    var cards = document.querySelectorAll("[data-whatsweb-login-card]");
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].style.width = "";
+      cards[j].style.maxWidth = "";
+      cards[j].style.minWidth = "";
+      cards[j].style.boxSizing = "";
+      cards[j].style.paddingLeft = "";
+      cards[j].style.paddingRight = "";
+      delete cards[j].dataset.whatswebLoginCard;
+    }
   }
 
   function releaseWidthFit(el) {
@@ -557,6 +673,8 @@
     window.__whatswebLoginEl = null;
     clearLoginWidth();
     clearLoginAlign();
+    clearLoginFooter();
+    delete document.documentElement.dataset.whatswebLogin;
   }
 
   var NAV_KIND = {
@@ -643,7 +761,17 @@
   function findKind(kind) {
     var buttons = document.querySelectorAll("button, [role='button']");
     for (var i = 0; i < buttons.length; i++) {
-      if (controlKind(buttons[i]) === kind) return buttons[i];
+      if (controlKind(buttons[i]) !== kind) continue;
+      if (kind === "calls") {
+        var label = String(buttons[i].getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+        if (buttons[i].disabled || buttons[i].getAttribute("aria-disabled") === "true") continue;
+        if (label && label !== "calls" && label !== "call") continue;
+      }
+      if (kind === "plus") {
+        var plusLabel = String(buttons[i].getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+        if (plusLabel && plusLabel !== "new chat" && plusLabel.indexOf("new chat") === -1) continue;
+      }
+      return buttons[i];
     }
     return null;
   }
@@ -989,7 +1117,7 @@
     var chats = findKind("chats");
     var status = findKind("status");
     var calls = findKind("calls");
-    if (!chats || !status || !calls) return false;
+    if (!chats || !status) return false;
     var badge = chatsBadge(chats);
     var bar = ensureBar();
     var side = document.getElementById("side");
@@ -999,10 +1127,16 @@
     }
     park(chats, bar.querySelector("[data-whatsweb-slot='chats']"));
     park(status, bar.querySelector("[data-whatsweb-slot='status']"));
-    park(calls, bar.querySelector("[data-whatsweb-slot='calls']"));
+    var callsSlot = bar.querySelector("[data-whatsweb-slot='calls']");
+    if (calls && callsSlot) {
+      callsSlot.style.display = "";
+      park(calls, callsSlot);
+      labelTab(bar, "calls", window.__whatswebTabCalls || "Calls");
+    } else if (callsSlot) {
+      callsSlot.style.display = "none";
+    }
     labelTab(bar, "chats", window.__whatswebTabChats || "Chats");
     labelTab(bar, "status", window.__whatswebTabUpdates || "Updates");
-    labelTab(bar, "calls", window.__whatswebTabCalls || "Calls");
     var chatsSlot = bar.querySelector("[data-whatsweb-slot='chats']");
     if (badge && chatsSlot) {
       rememberHome(badge);
@@ -1288,14 +1422,19 @@
   function hideChatCalls() {
     var previous = document.querySelectorAll("[data-whatsweb-hide-call]");
     for (var i = 0; i < previous.length; i++) delete previous[i].dataset.whatswebHideCall;
-    if (window.__whatswebHideCalls === false) return;
+    var previousList = document.querySelectorAll("[data-whatsweb-hide-list]");
+    for (var j = 0; j < previousList.length; j++) delete previousList[j].dataset.whatswebHideList;
     var header = document.querySelector("[data-testid='conversation-header']");
     if (!header) return;
     var buttons = header.querySelectorAll("button, [role='button']");
     for (var b = 0; b < buttons.length; b++) {
       var icon = iconName(buttons[b]);
-      if (icon === "ic-call" || icon === "ic-call-filled" || icon === "ic-videocam" || icon === "ic-videocam-filled") {
+      if (window.__whatswebHideCalls !== false && (icon === "ic-call" || icon === "ic-call-filled" || icon === "ic-videocam" || icon === "ic-videocam-filled")) {
         buttons[b].dataset.whatswebHideCall = "1";
+      }
+      if (window.__whatswebPhone && icon === "ic-switch-account") {
+        var host = buttons[b].closest("span") || buttons[b];
+        host.dataset.whatswebHideList = "1";
       }
     }
   }
@@ -1776,9 +1915,12 @@
       clearBottomNav();
       clearMarks();
       delete document.documentElement.dataset.whatsweb;
+      document.documentElement.dataset.whatswebLogin = "1";
       fitLogin();
       fitLoginWidth();
       alignLoginTop();
+      fitLoginCard(window.__whatswebLoginEl);
+      fitLoginFooter();
       reportSession();
       reportPane();
       reportCover(false);

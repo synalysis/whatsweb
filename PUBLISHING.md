@@ -13,11 +13,11 @@ Run `scripts/tag-release` after the version in `app/build.gradle.kts` is committ
 - `WHATSWEB_KEY_ALIAS`
 - `WHATSWEB_KEY_PASSWORD`
 
-That workflow also builds Here Too Calls (`-Pwhatsweb.gecko=true`) and attaches one APK per CPU: `HereToo-Calls-<version>-arm64-v8a.apk`, `HereToo-Calls-<version>-armeabi-v7a.apk`, and `HereToo-Calls-<version>-x86_64.apk`. Every APK uses the `versionName` and `versionCode` in `app/build.gradle.kts`. Calls is a separate application id, `com.synalysis.whatsweb.gecko`. The debug Calls build stays one install for the emulator and does not include the 32-bit phone ABI.
+That workflow also builds ChatMate Calls (`-Pwhatsweb.gecko=true`) and attaches one APK per CPU: `ChatMate-Calls-<version>-arm64-v8a.apk`, `ChatMate-Calls-<version>-armeabi-v7a.apk`, and `ChatMate-Calls-<version>-x86_64.apk`. Every APK uses the `versionName` and `versionCode` in `app/build.gradle.kts`. Calls is a separate application id, `com.synalysis.whatsweb.gecko`. The debug Calls build stays one install for the emulator and does not include the 32-bit phone ABI.
 
-Obtainium needs an APK filter because the release has several APKs: `^HereToo-[0-9].*\.apk$` for Here Too and `^HereToo-Calls-.*\.apk$` for Here Too Calls. Calls also needs architecture filtering so Obtainium keeps the file whose name matches the device.
+Obtainium needs an APK filter because the release has several APKs: `^ChatMate-[0-9].*\.apk$` for ChatMate and `^ChatMate-Calls-.*\.apk$` for ChatMate Calls. Calls also needs architecture filtering so Obtainium keeps the file whose name matches the device.
 
-The GitHub APKs and an F-Droid build are signed by different keys, so Android will not replace one with the other. F-Droid builds Here Too only.
+The GitHub APKs and an F-Droid build are signed by different keys, so Android will not replace one with the other. F-Droid builds ChatMate only.
 
 ## Play bundle
 
