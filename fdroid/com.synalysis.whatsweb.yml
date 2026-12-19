@@ -7,15 +7,15 @@ Categories:
   - Messaging
 
 License: GPL-3.0-or-later
-AuthorName: WhatsWeb contributors
+AuthorName: Here Too contributors
 
 SourceCode: https://github.com/synalysis/whatsweb
 IssueTracker: https://github.com/synalysis/whatsweb/issues
 Changelog: https://github.com/synalysis/whatsweb/releases
 
-Name: WhatsWeb
-AutoName: WhatsWeb
-Summary: A calm phone window for the WhatsApp Web companion
+Name: Here Too
+AutoName: Here Too
+Summary: When you want your WhatsApp chats on this phone or tablet too
 
 RepoType: git
 Repo: https://github.com/synalysis/whatsweb.git

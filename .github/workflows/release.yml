@@ -124,25 +124,25 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           version="${tag#v}"
-          apk="WhatsWeb-${version}.apk"
+          apk="HereToo-${version}.apk"
           cp "$RUNNER_TEMP/whatsweb.apk" "$apk"
           assets=("$apk")
           sums="$(printf '%s\n' "- \`${apk}\`: \`$(sha256sum "$apk" | cut -d' ' -f1)\`")"
           calls_list=""
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            calls="WhatsWeb-Calls-${version}-${abi}.apk"
+            calls="HereToo-Calls-${version}-${abi}.apk"
             cp "$RUNNER_TEMP/whatsweb-calls-${abi}.apk" "$calls"
             assets+=("$calls")
             calls_list="${calls_list}- \`${calls}\`"$'\n'
             sums="${sums}"$'\n'"- \`${calls}\`: \`$(sha256sum "$calls" | cut -d' ' -f1)\`"
           done
           notes=$(printf '%s\n' \
-            "Download \`${apk}\` or a WhatsWeb Calls APK from the assets below. All of them are version ${version}." \
+            "Download \`${apk}\` or a Here Too Calls APK from the assets below. All of them are version ${version}." \
             "" \
-            "WhatsWeb Calls is a separate install with voice and video calls, alerts while the app is open, and screen sharing. Pick the file whose name matches the phone:" \
+            "Here Too Calls is a separate install with voice and video calls, alerts while the app is open, and screen sharing. Pick the file whose name matches the phone:" \
             "${calls_list%$'\n'}" \
             "" \
-            "In [Obtainium](https://github.com/ImranR98/Obtainium), add https://github.com/synalysis/whatsweb twice. Give WhatsWeb the APK filter \`^WhatsWeb-[0-9].*\\.apk$\`. Give WhatsWeb Calls the filter \`^WhatsWeb-Calls-.*\\.apk$\` and turn on architecture filtering so it keeps the matching file." \
+            "In [Obtainium](https://github.com/ImranR98/Obtainium), add https://github.com/synalysis/whatsweb twice. Give Here Too the APK filter \`^HereToo-[0-9].*\\.apk$\`. Give Here Too Calls the filter \`^HereToo-Calls-.*\\.apk$\` and turn on architecture filtering so it keeps the matching file." \
             "" \
             "SHA-256:" \
             "$sums" \
@@ -150,7 +150,7 @@ jobs:
             "These files are signed with the project's release key. An F-Droid package is signed separately, and Android will not replace one with the other.")
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "${assets[@]}" --clobber
-            gh release edit "$tag" --title "WhatsWeb ${version}" --notes "$notes"
+            gh release edit "$tag" --title "Here Too ${version}" --notes "$notes"
           else
-            gh release create "$tag" "${assets[@]}" --title "WhatsWeb ${version}" --notes "$notes"
+            gh release create "$tag" "${assets[@]}" --title "Here Too ${version}" --notes "$notes"
           fi

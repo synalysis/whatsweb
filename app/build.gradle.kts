@@ -29,7 +29,7 @@ android {
         versionCode = 11
         versionName = "1.1.2"
         if (geckoEngine) {
-            // A separate install so WhatsWeb Calls does not replace the
+            // A separate install so Here Too Calls does not replace the
             // system-WebView packages used for F-Droid, direct download, and Play.
             // versionName and versionCode stay in lockstep with that app.
             applicationId = "com.synalysis.whatsweb.gecko"

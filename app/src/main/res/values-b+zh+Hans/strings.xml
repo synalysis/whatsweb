@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">单栏</string>
     <string name="welcome_point_layout_body">聊天列表和打开的对话轮流占满屏幕。在平板上可以关掉这个选项，同时保留两者。</string>
     <string name="welcome_point_privacy_title">不会额外添加任何东西</string>
-    <string name="welcome_point_privacy_body">没有 WhatsWeb 账号，也没有分析。消息仍通过 WhatsApp 发送，而 WhatsApp 是专有服务。</string>
+    <string name="welcome_point_privacy_body">没有 Here Too 账号，也没有分析。消息仍通过 WhatsApp 发送，而 WhatsApp 是专有服务。</string>
     <string name="welcome_continue">打开伙伴</string>
-    <string name="welcome_disclaimer">WhatsWeb 是自由软件。它不是 WhatsApp，也与 WhatsApp LLC 无关。</string>
+    <string name="welcome_disclaimer">Here Too 是自由软件。它不是 WhatsApp，也与 WhatsApp LLC 无关。</string>
 
     <string name="title_link">关联新设备</string>
     <string name="title_chats">聊天</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">关闭</string>
     <string name="share_copied">已复制</string>
     <string name="share_saved">分享的文件已保存到下载。请从聊天中添加附件。</string>
-    <string name="share_saved_private">分享的文件已保存到 WhatsWeb 的文件夹。</string>
+    <string name="share_saved_private">分享的文件已保存到 Here Too 的文件夹。</string>
     <string name="share_failed">无法保留这个分享的文件。</string>
 
     <string name="settings_title">设置</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
     <string name="pref_lock">应用锁</string>
-    <string name="pref_lock_hint">当 WhatsWeb 回到前台时，要求使用这台设备的锁屏。</string>
+    <string name="pref_lock_hint">当 Here Too 回到前台时，要求使用这台设备的锁屏。</string>
     <string name="pref_secure">在最近任务中隐藏</string>
     <string name="pref_secure_hint">清空最近任务的预览，并禁止截屏。</string>
     <string name="pref_links">在这里打开 WhatsApp 链接</string>
-    <string name="pref_links_hint">用 WhatsWeb 处理 wa.me 和聊天链接。</string>
+    <string name="pref_links_hint">用 Here Too 处理 wa.me 和聊天链接。</string>
     <string name="links_heading">账户</string>
-    <string name="links_hint">每个账户保留自己的关联会话。切换会重新加载 WhatsWeb。</string>
+    <string name="links_hint">每个账户保留自己的关联会话。切换会重新加载 Here Too。</string>
     <string name="link_main">主账户</string>
     <string name="link_add">添加账户</string>
     <string name="link_add_title">为这个账户命名</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">重命名</string>
     <string name="link_remove">移除这个账户</string>
     <string name="link_remove_title">移除这个账户？</string>
-    <string name="link_remove_body">这会退出这个账户，并从 WhatsWeb 中移除它。其他账户保持关联。</string>
+    <string name="link_remove_body">这会退出这个账户，并从 Here Too 中移除它。其他账户保持关联。</string>
     <string name="link_remove_confirm">移除</string>
-    <string name="link_limit">WhatsWeb 已达到能保存的账户数量。</string>
+    <string name="link_limit">Here Too 已达到能保存的账户数量。</string>
     <string name="link_needs_android">再添加一个账户需要 Android 9 或更高版本。</string>
     <string name="session_clear">清除此关联</string>
     <string name="session_clear_title">清除此关联？</string>
@@ -91,7 +91,7 @@
     <string name="about_license">以 GPL-3.0-or-later 授权。</string>
     <string name="about_disclaimer">独立于 WhatsApp。页面本身是官方的 WhatsApp 网页版。</string>
     <string name="about_notifications">没有后台提醒。此应用不运行 WhatsApp 的推送服务。</string>
-    <string name="lock_title">解锁 WhatsWeb</string>
+    <string name="lock_title">解锁 Here Too</string>
     <string name="lock_subtitle">确认是你本人后才会显示伙伴。</string>
     <string name="lock_button">解锁</string>
     <string name="lock_unavailable">这台设备无法确认锁屏，因此已关闭应用锁。</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">已开始下载</string>
     <string name="download_saved">已保存到下载</string>
-    <string name="download_saved_private">已保存到 WhatsWeb 的文件夹</string>
+    <string name="download_saved_private">已保存到 Here Too 的文件夹</string>
     <string name="download_failed">无法保存该文件</string>
     <string name="download_too_large">该文件太大，无法从页面保存</string>
     <string name="no_browser">没有可用于该链接的浏览器</string>

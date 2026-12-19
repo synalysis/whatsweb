@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">1列</string>
     <string name="welcome_point_layout_body">チャット一覧と開いている会話が、交互に画面いっぱいに表示されます。タブレットではこれをオフにして、両方を表示できます。</string>
     <string name="welcome_point_privacy_title">余計なものは加えません</string>
-    <string name="welcome_point_privacy_body">WhatsWeb のアカウントも解析もありません。メッセージはこれまでどおり WhatsApp を通ります。WhatsApp はプロプライエタリなサービスです。</string>
+    <string name="welcome_point_privacy_body">Here Too のアカウントも解析もありません。メッセージはこれまでどおり WhatsApp を通ります。WhatsApp はプロプライエタリなサービスです。</string>
     <string name="welcome_continue">相棒を開く</string>
-    <string name="welcome_disclaimer">WhatsWeb はフリーソフトウェアです。WhatsApp ではなく、WhatsApp LLC とも関係ありません。</string>
+    <string name="welcome_disclaimer">Here Too はフリーソフトウェアです。WhatsApp ではなく、WhatsApp LLC とも関係ありません。</string>
 
     <string name="title_link">デバイスをリンク</string>
     <string name="title_chats">チャット</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">閉じる</string>
     <string name="share_copied">コピーしました</string>
     <string name="share_saved">共有ファイルをダウンロードに保存しました。チャットから添付してください。</string>
-    <string name="share_saved_private">共有ファイルを WhatsWeb のフォルダに保存しました。</string>
+    <string name="share_saved_private">共有ファイルを Here Too のフォルダに保存しました。</string>
     <string name="share_failed">その共有ファイルを保存できませんでした。</string>
 
     <string name="settings_title">設定</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
     <string name="pref_lock">アプリロック</string>
-    <string name="pref_lock_hint">WhatsWeb が前面に戻ったとき、この端末のロックを求めます。</string>
+    <string name="pref_lock_hint">Here Too が前面に戻ったとき、この端末のロックを求めます。</string>
     <string name="pref_secure">最近使ったアプリで隠す</string>
     <string name="pref_secure_hint">最近使ったアプリのプレビューを空にし、スクリーンショットを禁止します。</string>
     <string name="pref_links">WhatsApp のリンクをここで開く</string>
-    <string name="pref_links_hint">wa.me とチャットのリンクを WhatsWeb で開きます。</string>
+    <string name="pref_links_hint">wa.me とチャットのリンクを Here Too で開きます。</string>
     <string name="links_heading">アカウント</string>
-    <string name="links_hint">それぞれのアカウントが自分のリンクを保ちます。切り替えると WhatsWeb が読み込み直されます。</string>
+    <string name="links_hint">それぞれのアカウントが自分のリンクを保ちます。切り替えると Here Too が読み込み直されます。</string>
     <string name="link_main">メイン</string>
     <string name="link_add">アカウントを追加</string>
     <string name="link_add_title">このアカウントに名前を付ける</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">変更</string>
     <string name="link_remove">このアカウントを削除</string>
     <string name="link_remove_title">このアカウントを削除しますか？</string>
-    <string name="link_remove_body">このアカウントをログアウトし、WhatsWeb から外します。ほかのアカウントはそのまま残ります。</string>
+    <string name="link_remove_body">このアカウントをログアウトし、Here Too から外します。ほかのアカウントはそのまま残ります。</string>
     <string name="link_remove_confirm">削除</string>
-    <string name="link_limit">WhatsWeb が保持できる数のアカウントがすでにあります。</string>
+    <string name="link_limit">Here Too が保持できる数のアカウントがすでにあります。</string>
     <string name="link_needs_android">もう一つのアカウントには Android 9 以降が必要です。</string>
     <string name="session_clear">このリンクを消去</string>
     <string name="session_clear_title">このリンクを消去しますか？</string>
@@ -91,7 +91,7 @@
     <string name="about_license">GPL-3.0-or-later でライセンスされています。</string>
     <string name="about_disclaimer">WhatsApp とは独立しています。ページそのものは公式の WhatsApp Web です。</string>
     <string name="about_notifications">バックグラウンド通知はありません。このアプリは WhatsApp のプッシュサービスを実行しません。</string>
-    <string name="lock_title">WhatsWeb のロックを解除</string>
+    <string name="lock_title">Here Too のロックを解除</string>
     <string name="lock_subtitle">本人確認後に相棒を表示します。</string>
     <string name="lock_button">ロック解除</string>
     <string name="lock_unavailable">この端末ではロックを確認できないため、アプリロックをオフにしました。</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">ダウンロードを開始しました</string>
     <string name="download_saved">ダウンロードに保存しました</string>
-    <string name="download_saved_private">WhatsWeb のフォルダに保存しました</string>
+    <string name="download_saved_private">Here Too のフォルダに保存しました</string>
     <string name="download_failed">そのファイルを保存できませんでした</string>
     <string name="download_too_large">そのファイルは大きすぎて、ページから保存できません</string>
     <string name="no_browser">そのリンクを開くブラウザがありません</string>

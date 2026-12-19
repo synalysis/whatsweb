@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">Satu kolom</string>
     <string name="welcome_point_layout_body">Daftar chat dan percakapan yang terbuka bergantian memenuhi layar. Di tablet Anda bisa mematikannya dan menampilkan keduanya.</string>
     <string name="welcome_point_privacy_title">Tidak ada yang ditambahkan</string>
-    <string name="welcome_point_privacy_body">Tidak ada akun WhatsWeb dan tidak ada analitik. Pesan tetap lewat WhatsApp, yang merupakan layanan berpemilik.</string>
+    <string name="welcome_point_privacy_body">Tidak ada akun Here Too dan tidak ada analitik. Pesan tetap lewat WhatsApp, yang merupakan layanan berpemilik.</string>
     <string name="welcome_continue">Buka pendamping</string>
-    <string name="welcome_disclaimer">WhatsWeb adalah perangkat lunak bebas. Ini bukan WhatsApp, dan tidak berafiliasi dengan WhatsApp LLC.</string>
+    <string name="welcome_disclaimer">Here Too adalah perangkat lunak bebas. Ini bukan WhatsApp, dan tidak berafiliasi dengan WhatsApp LLC.</string>
 
     <string name="title_link">Tautkan perangkat</string>
     <string name="title_chats">Chat</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">Tutup</string>
     <string name="share_copied">Disalin</string>
     <string name="share_saved">File yang dibagikan disimpan ke Download. Lampirkan dari chat.</string>
-    <string name="share_saved_private">File yang dibagikan disimpan di folder WhatsWeb.</string>
+    <string name="share_saved_private">File yang dibagikan disimpan di folder Here Too.</string>
     <string name="share_failed">File yang dibagikan itu tidak dapat disimpan.</string>
 
     <string name="settings_title">Setelan</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="pref_lock">Kunci aplikasi</string>
-    <string name="pref_lock_hint">Minta kunci perangkat ini saat WhatsWeb kembali ke latar depan.</string>
+    <string name="pref_lock_hint">Minta kunci perangkat ini saat Here Too kembali ke latar depan.</string>
     <string name="pref_secure">Sembunyikan dari terbaru</string>
     <string name="pref_secure_hint">Mengosongkan pratinjau aplikasi terbaru dan memblokir tangkapan layar.</string>
     <string name="pref_links">Buka tautan WhatsApp di sini</string>
-    <string name="pref_links_hint">Menangani tautan wa.me dan chat di WhatsWeb.</string>
+    <string name="pref_links_hint">Menangani tautan wa.me dan chat di Here Too.</string>
     <string name="links_heading">Akun</string>
-    <string name="links_hint">Setiap akun menyimpan sesinya sendiri. Beralih memuat ulang WhatsWeb.</string>
+    <string name="links_hint">Setiap akun menyimpan sesinya sendiri. Beralih memuat ulang Here Too.</string>
     <string name="link_main">Utama</string>
     <string name="link_add">Tambah akun</string>
     <string name="link_add_title">Beri nama akun ini</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">Ganti nama</string>
     <string name="link_remove">Hapus akun ini</string>
     <string name="link_remove_title">Hapus akun ini?</string>
-    <string name="link_remove_body">Ini mengeluarkan akun ini dan menghapusnya dari WhatsWeb. Akun lain tetap tertaut.</string>
+    <string name="link_remove_body">Ini mengeluarkan akun ini dan menghapusnya dari Here Too. Akun lain tetap tertaut.</string>
     <string name="link_remove_confirm">Hapus</string>
-    <string name="link_limit">WhatsWeb sudah menyimpan akun sebanyak yang dapat disimpan.</string>
+    <string name="link_limit">Here Too sudah menyimpan akun sebanyak yang dapat disimpan.</string>
     <string name="link_needs_android">Akun lain membutuhkan Android 9 atau yang lebih baru.</string>
     <string name="session_clear">Hapus tautan ini</string>
     <string name="session_clear_title">Hapus tautan ini?</string>
@@ -91,7 +91,7 @@
     <string name="about_license">Dilisensikan di bawah GPL-3.0-or-later.</string>
     <string name="about_disclaimer">Terpisah dari WhatsApp. Halaman itu sendiri adalah pendamping resmi WhatsApp Web.</string>
     <string name="about_notifications">Peringatan di latar belakang tidak tersedia. Aplikasi ini tidak menjalankan layanan push WhatsApp.</string>
-    <string name="lock_title">Buka kunci WhatsWeb</string>
+    <string name="lock_title">Buka kunci Here Too</string>
     <string name="lock_subtitle">Konfirmasikan bahwa ini Anda untuk menampilkan pendamping.</string>
     <string name="lock_button">Buka kunci</string>
     <string name="lock_unavailable">Perangkat ini tidak dapat mengonfirmasi kunci, jadi kunci aplikasi dimatikan.</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">Unduhan dimulai</string>
     <string name="download_saved">Disimpan ke Download</string>
-    <string name="download_saved_private">Disimpan di folder WhatsWeb</string>
+    <string name="download_saved_private">Disimpan di folder Here Too</string>
     <string name="download_failed">File itu tidak dapat disimpan</string>
     <string name="download_too_large">File itu terlalu besar untuk disimpan dari halaman</string>
     <string name="no_browser">Tidak ada browser yang tersedia untuk tautan itu</string>
