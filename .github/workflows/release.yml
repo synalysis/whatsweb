@@ -124,25 +124,25 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           version="${tag#v}"
-          apk="ChatMate-${version}.apk"
+          apk="ChatPair-${version}.apk"
           cp "$RUNNER_TEMP/whatsweb.apk" "$apk"
           assets=("$apk")
           sums="$(printf '%s\n' "- \`${apk}\`: \`$(sha256sum "$apk" | cut -d' ' -f1)\`")"
           calls_list=""
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            calls="ChatMate-Calls-${version}-${abi}.apk"
+            calls="ChatPair-Calls-${version}-${abi}.apk"
             cp "$RUNNER_TEMP/whatsweb-calls-${abi}.apk" "$calls"
             assets+=("$calls")
             calls_list="${calls_list}- \`${calls}\`"$'\n'
             sums="${sums}"$'\n'"- \`${calls}\`: \`$(sha256sum "$calls" | cut -d' ' -f1)\`"
           done
           notes=$(printf '%s\n' \
-            "Download \`${apk}\` or a ChatMate Calls APK from the assets below. All of them are version ${version}." \
+            "Download \`${apk}\` or a ChatPair Calls APK from the assets below. All of them are version ${version}." \
             "" \
-            "ChatMate Calls is a separate install with voice and video calls, alerts while the app is open, and screen sharing. Pick the file whose name matches the phone:" \
+            "ChatPair Calls is a separate install with voice and video calls, alerts while the app is open, and screen sharing. Pick the file whose name matches the phone:" \
             "${calls_list%$'\n'}" \
             "" \
-            "In [Obtainium](https://github.com/ImranR98/Obtainium), add https://github.com/synalysis/whatsweb twice. Give ChatMate the APK filter \`^ChatMate-[0-9].*\\.apk$\`. Give ChatMate Calls the filter \`^ChatMate-Calls-.*\\.apk$\` and turn on architecture filtering so it keeps the matching file." \
+            "In [Obtainium](https://github.com/ImranR98/Obtainium), add https://github.com/synalysis/whatsweb twice. Give ChatPair the APK filter \`^ChatPair-[0-9].*\\.apk$\`. Give ChatPair Calls the filter \`^ChatPair-Calls-.*\\.apk$\` and turn on architecture filtering so it keeps the matching file." \
             "" \
             "SHA-256:" \
             "$sums" \
@@ -150,7 +150,7 @@ jobs:
             "These files are signed with the project's release key. An F-Droid package is signed separately, and Android will not replace one with the other.")
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "${assets[@]}" --clobber
-            gh release edit "$tag" --title "ChatMate ${version}" --notes "$notes"
+            gh release edit "$tag" --title "ChatPair ${version}" --notes "$notes"
           else
-            gh release create "$tag" "${assets[@]}" --title "ChatMate ${version}" --notes "$notes"
+            gh release create "$tag" "${assets[@]}" --title "ChatPair ${version}" --notes "$notes"
           fi

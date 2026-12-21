@@ -45,6 +45,6 @@ if [ -f "$recipe" ]; then
   fi
 fi
 
-git tag -a "$tag" -m "ChatMate $version_name"
+git tag -a "$tag" -m "ChatPair $version_name"
 echo "Tagged $tag (versionCode $version_code) at ${head:0:12}."
 echo "Push it with: git push origin $tag"

@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">單欄</string>
     <string name="welcome_point_layout_body">聊天列表和打開的對話輪流佔滿螢幕。在平板上可以關掉這個選項，同時保留兩者。</string>
     <string name="welcome_point_privacy_title">不會額外加入任何東西</string>
-    <string name="welcome_point_privacy_body">沒有 ChatMate 帳號，也沒有分析。訊息仍透過 WhatsApp 傳送，而 WhatsApp 是專有服務。</string>
+    <string name="welcome_point_privacy_body">沒有 ChatPair 帳號，也沒有分析。訊息仍透過 WhatsApp 傳送，而 WhatsApp 是專有服務。</string>
     <string name="welcome_continue">開啟夥伴</string>
-    <string name="welcome_disclaimer">ChatMate 是自由軟體。它不是 WhatsApp，也與 WhatsApp LLC 無關。</string>
+    <string name="welcome_disclaimer">ChatPair 是自由軟體。它不是 WhatsApp，也與 WhatsApp LLC 無關。</string>
 
     <string name="title_link">連結裝置</string>
     <string name="title_chats">聊天</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">關閉</string>
     <string name="share_copied">已複製</string>
     <string name="share_saved">分享的檔案已儲存到下載。請從聊天中加入附件。</string>
-    <string name="share_saved_private">分享的檔案已儲存到 ChatMate 的資料夾。</string>
+    <string name="share_saved_private">分享的檔案已儲存到 ChatPair 的資料夾。</string>
     <string name="share_failed">無法保留這個分享的檔案。</string>
 
     <string name="settings_title">設定</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
     <string name="pref_lock">應用程式鎖定</string>
-    <string name="pref_lock_hint">當 ChatMate 回到前景時，要求使用這台裝置的鎖定。</string>
+    <string name="pref_lock_hint">當 ChatPair 回到前景時，要求使用這台裝置的鎖定。</string>
     <string name="pref_secure">在最近使用的應用程式中隱藏</string>
     <string name="pref_secure_hint">清空最近使用的應用程式預覽，並禁止截圖。</string>
     <string name="pref_links">在這裡開啟 WhatsApp 連結</string>
-    <string name="pref_links_hint">用 ChatMate 處理 wa.me 和聊天連結。</string>
+    <string name="pref_links_hint">用 ChatPair 處理 wa.me 和聊天連結。</string>
     <string name="links_heading">帳戶</string>
-    <string name="links_hint">每個帳戶保留自己的連結工作階段。切換會重新載入 ChatMate。</string>
+    <string name="links_hint">每個帳戶保留自己的連結工作階段。切換會重新載入 ChatPair。</string>
     <string name="link_main">主要</string>
     <string name="link_add">新增帳戶</string>
     <string name="link_add_title">為這個帳戶命名</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">重新命名</string>
     <string name="link_remove">移除這個帳戶</string>
     <string name="link_remove_title">要移除這個帳戶嗎？</string>
-    <string name="link_remove_body">這會登出這個帳戶，並從 ChatMate 移除它。其他帳戶維持連結。</string>
+    <string name="link_remove_body">這會登出這個帳戶，並從 ChatPair 移除它。其他帳戶維持連結。</string>
     <string name="link_remove_confirm">移除</string>
-    <string name="link_limit">ChatMate 已達到能保存的帳戶數量。</string>
+    <string name="link_limit">ChatPair 已達到能保存的帳戶數量。</string>
     <string name="link_needs_android">再新增一個帳戶需要 Android 9 或更新版本。</string>
     <string name="session_clear">清除此連結</string>
     <string name="session_clear_title">清除此連結？</string>
@@ -91,7 +91,7 @@
     <string name="about_license">以 GPL-3.0-or-later 授權。</string>
     <string name="about_disclaimer">獨立於 WhatsApp。頁面本身是官方的 WhatsApp 網頁版。</string>
     <string name="about_notifications">沒有背景提醒。此應用程式不執行 WhatsApp 的推播服務。</string>
-    <string name="lock_title">解鎖 ChatMate</string>
+    <string name="lock_title">解鎖 ChatPair</string>
     <string name="lock_subtitle">確認是你本人後才會顯示夥伴。</string>
     <string name="lock_button">解鎖</string>
     <string name="lock_unavailable">這台裝置無法確認鎖定，因此已關閉應用程式鎖定。</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">已開始下載</string>
     <string name="download_saved">已儲存到下載</string>
-    <string name="download_saved_private">已儲存到 ChatMate 的資料夾</string>
+    <string name="download_saved_private">已儲存到 ChatPair 的資料夾</string>
     <string name="download_failed">無法儲存該檔案</string>
     <string name="download_too_large">該檔案太大，無法從頁面儲存</string>
     <string name="no_browser">沒有可用於該連結的瀏覽器</string>

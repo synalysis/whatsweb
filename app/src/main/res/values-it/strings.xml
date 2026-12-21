@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">Una colonna</string>
     <string name="welcome_point_layout_body">L\'elenco delle chat e la conversazione aperta occupano lo schermo a turno. Su un tablet puoi disattivarlo e tenere entrambi.</string>
     <string name="welcome_point_privacy_title">Non viene aggiunto nulla</string>
-    <string name="welcome_point_privacy_body">Non c\'è un account ChatMate né analisi. I messaggi passano comunque da WhatsApp, che è un servizio proprietario.</string>
+    <string name="welcome_point_privacy_body">Non c\'è un account ChatPair né analisi. I messaggi passano comunque da WhatsApp, che è un servizio proprietario.</string>
     <string name="welcome_continue">Apri il compagno</string>
-    <string name="welcome_disclaimer">ChatMate è software libero. Non è WhatsApp e non è affiliato a WhatsApp LLC.</string>
+    <string name="welcome_disclaimer">ChatPair è software libero. Non è WhatsApp e non è affiliato a WhatsApp LLC.</string>
 
     <string name="title_link">Collega un dispositivo</string>
     <string name="title_chats">Chat</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">Chiudi</string>
     <string name="share_copied">Copiato</string>
     <string name="share_saved">Il file condiviso è stato salvato in Download. Allegalo dalla chat.</string>
-    <string name="share_saved_private">Il file condiviso è stato salvato nella cartella di ChatMate.</string>
+    <string name="share_saved_private">Il file condiviso è stato salvato nella cartella di ChatPair.</string>
     <string name="share_failed">Impossibile conservare quel file condiviso.</string>
 
     <string name="settings_title">Impostazioni</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
     <string name="pref_lock">Blocco dell\'app</string>
-    <string name="pref_lock_hint">Chiede il blocco di questo dispositivo quando ChatMate torna in primo piano.</string>
+    <string name="pref_lock_hint">Chiede il blocco di questo dispositivo quando ChatPair torna in primo piano.</string>
     <string name="pref_secure">Nascondi tra le app recenti</string>
     <string name="pref_secure_hint">Svuota l\'anteprima delle app recenti e blocca gli screenshot.</string>
     <string name="pref_links">Apri qui i link di WhatsApp</string>
-    <string name="pref_links_hint">Gestisce i link wa.me e delle chat in ChatMate.</string>
+    <string name="pref_links_hint">Gestisce i link wa.me e delle chat in ChatPair.</string>
     <string name="links_heading">Account</string>
-    <string name="links_hint">Ogni account tiene la propria sessione collegata. Il cambio ricarica ChatMate.</string>
+    <string name="links_hint">Ogni account tiene la propria sessione collegata. Il cambio ricarica ChatPair.</string>
     <string name="link_main">Principale</string>
     <string name="link_add">Aggiungi un account</string>
     <string name="link_add_title">Dai un nome a questo account</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">Rinomina</string>
     <string name="link_remove">Rimuovi questo account</string>
     <string name="link_remove_title">Rimuovere questo account?</string>
-    <string name="link_remove_body">Questo disconnette questo account e lo toglie da ChatMate. Gli altri account restano collegati.</string>
+    <string name="link_remove_body">Questo disconnette questo account e lo toglie da ChatPair. Gli altri account restano collegati.</string>
     <string name="link_remove_confirm">Rimuovi</string>
-    <string name="link_limit">ChatMate ha già tutti gli account che può tenere.</string>
+    <string name="link_limit">ChatPair ha già tutti gli account che può tenere.</string>
     <string name="link_needs_android">Un altro account richiede Android 9 o versioni successive.</string>
     <string name="session_clear">Cancella questo collegamento</string>
     <string name="session_clear_title">Cancellare questo collegamento?</string>
@@ -91,7 +91,7 @@
     <string name="about_license">Concesso in licenza secondo la GPL-3.0-or-later.</string>
     <string name="about_disclaimer">Indipendente da WhatsApp. La pagina stessa è il compagno ufficiale di WhatsApp Web.</string>
     <string name="about_notifications">Gli avvisi in background non sono disponibili. Questa app non esegue il servizio push di WhatsApp.</string>
-    <string name="lock_title">Sblocca ChatMate</string>
+    <string name="lock_title">Sblocca ChatPair</string>
     <string name="lock_subtitle">Conferma che sei tu per mostrare il compagno.</string>
     <string name="lock_button">Sblocca</string>
     <string name="lock_unavailable">Questo dispositivo non può confermare un blocco, quindi il blocco dell\'app è stato disattivato.</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">Download avviato</string>
     <string name="download_saved">Salvato in Download</string>
-    <string name="download_saved_private">Salvato nella cartella di ChatMate</string>
+    <string name="download_saved_private">Salvato nella cartella di ChatPair</string>
     <string name="download_failed">Impossibile salvare quel file</string>
     <string name="download_too_large">Quel file è troppo grande per essere salvato dalla pagina</string>
     <string name="no_browser">Nessun browser è disponibile per quel link</string>

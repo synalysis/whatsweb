@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
-  "name": "ChatMate",
-  "version": "1.0.52",
+  "name": "ChatPair",
+  "version": "1.0.74",
   "description": "Applies the phone layout to WhatsApp Web.",
   "browser_specific_settings": {
     "gecko": {

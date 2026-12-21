@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">Один столбец</string>
     <string name="welcome_point_layout_body">Список чатов и открытый разговор по очереди занимают экран. На планшете это можно выключить и оставить оба.</string>
     <string name="welcome_point_privacy_title">Ничего лишнего не добавляется</string>
-    <string name="welcome_point_privacy_body">Нет учётной записи ChatMate и нет аналитики. Сообщения по-прежнему идут через WhatsApp — проприетарный сервис.</string>
+    <string name="welcome_point_privacy_body">Нет учётной записи ChatPair и нет аналитики. Сообщения по-прежнему идут через WhatsApp — проприетарный сервис.</string>
     <string name="welcome_continue">Открыть компаньон</string>
-    <string name="welcome_disclaimer">ChatMate — свободное ПО. Это не WhatsApp, и приложение не связано с WhatsApp LLC.</string>
+    <string name="welcome_disclaimer">ChatPair — свободное ПО. Это не WhatsApp, и приложение не связано с WhatsApp LLC.</string>
 
     <string name="title_link">Привязать устройство</string>
     <string name="title_chats">Чаты</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">Закрыть</string>
     <string name="share_copied">Скопировано</string>
     <string name="share_saved">Общий файл сохранён в «Загрузки». Прикрепи его из чата.</string>
-    <string name="share_saved_private">Общий файл сохранён в папке ChatMate.</string>
+    <string name="share_saved_private">Общий файл сохранён в папке ChatPair.</string>
     <string name="share_failed">Не удалось сохранить этот общий файл.</string>
 
     <string name="settings_title">Настройки</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="pref_lock">Блокировка приложения</string>
-    <string name="pref_lock_hint">Запрашивать блокировку этого устройства, когда ChatMate снова выходит на передний план.</string>
+    <string name="pref_lock_hint">Запрашивать блокировку этого устройства, когда ChatPair снова выходит на передний план.</string>
     <string name="pref_secure">Скрывать в недавних</string>
     <string name="pref_secure_hint">Скрывает предпросмотр в недавних приложениях и блокирует снимки экрана.</string>
     <string name="pref_links">Открывать ссылки WhatsApp здесь</string>
-    <string name="pref_links_hint">Открывать ссылки wa.me и чатов в ChatMate.</string>
+    <string name="pref_links_hint">Открывать ссылки wa.me и чатов в ChatPair.</string>
     <string name="links_heading">Аккаунты</string>
-    <string name="links_hint">У каждого аккаунта своя привязанная сессия. Переключение перезагружает ChatMate.</string>
+    <string name="links_hint">У каждого аккаунта своя привязанная сессия. Переключение перезагружает ChatPair.</string>
     <string name="link_main">Основной</string>
     <string name="link_add">Добавить аккаунт</string>
     <string name="link_add_title">Назови этот аккаунт</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">Переименовать</string>
     <string name="link_remove">Удалить этот аккаунт</string>
     <string name="link_remove_title">Удалить этот аккаунт?</string>
-    <string name="link_remove_body">Это выходит из этого аккаунта и убирает его из ChatMate. Остальные аккаунты остаются привязанными.</string>
+    <string name="link_remove_body">Это выходит из этого аккаунта и убирает его из ChatPair. Остальные аккаунты остаются привязанными.</string>
     <string name="link_remove_confirm">Удалить</string>
-    <string name="link_limit">В ChatMate уже столько аккаунтов, сколько он может хранить.</string>
+    <string name="link_limit">В ChatPair уже столько аккаунтов, сколько он может хранить.</string>
     <string name="link_needs_android">Ещё один аккаунт требует Android 9 или новее.</string>
     <string name="session_clear">Удалить эту привязку</string>
     <string name="session_clear_title">Удалить эту привязку?</string>
@@ -91,7 +91,7 @@
     <string name="about_license">Лицензия GPL-3.0-or-later.</string>
     <string name="about_disclaimer">Независимо от WhatsApp. Сама страница — официальный компаньон WhatsApp Web.</string>
     <string name="about_notifications">Фоновые уведомления недоступны. Это приложение не запускает push-службу WhatsApp.</string>
-    <string name="lock_title">Разблокировать ChatMate</string>
+    <string name="lock_title">Разблокировать ChatPair</string>
     <string name="lock_subtitle">Подтверди, что это ты, чтобы показать компаньон.</string>
     <string name="lock_button">Разблокировать</string>
     <string name="lock_unavailable">Это устройство не может подтвердить блокировку, поэтому блокировка приложения выключена.</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">Загрузка началась</string>
     <string name="download_saved">Сохранено в «Загрузки»</string>
-    <string name="download_saved_private">Сохранено в папке ChatMate</string>
+    <string name="download_saved_private">Сохранено в папке ChatPair</string>
     <string name="download_failed">Не удалось сохранить этот файл</string>
     <string name="download_too_large">Этот файл слишком большой, чтобы сохранить его со страницы</string>
     <string name="no_browser">Для этой ссылки нет доступного браузера</string>

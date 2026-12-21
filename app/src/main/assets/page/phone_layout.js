@@ -97,14 +97,15 @@
     "  max-width: none !important;",
     "}",
     "html[data-whatsweb='phone'] [data-testid='status-header'] {",
-    "  width: 56px !important;",
-    "  height: 56px !important;",
-    "  min-width: 56px !important;",
-    "  overflow: hidden !important;",
-    "  border-radius: 28px !important;",
+    "  width: 68px !important;",
+    "  height: 64px !important;",
+    "  min-width: 68px !important;",
+    "  overflow: visible !important;",
+    "  border-radius: 0 !important;",
     "}",
     "html[data-whatsweb='phone'] [data-testid='status-header'] [data-testid='my-status'],",
-    "html[data-whatsweb='phone'] [data-testid='status-header'] [data-testid='status-no-updates'] {",
+    "html[data-whatsweb='phone'] [data-testid='status-header'] [data-testid='status-no-updates'],",
+    "html[data-whatsweb='phone'] [data-testid='status-header'] > div:has([data-testid='my-status']) {",
     "  display: none !important;",
     "}",
     "html[data-whatsweb='phone'][data-opening] [data-whatsweb-role='chat'],",
@@ -256,11 +257,41 @@
     "  box-sizing: border-box !important;",
     "  padding-right: 52px !important;",
     "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='conversation-header'] {",
+    "  padding-right: 40px !important;",
+    "  column-gap: 0 !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='conversation-info-header'] {",
+    "  min-width: 0 !important;",
+    "  padding-right: 6px !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions],",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] > * {",
+    "  display: flex !important;",
+    "  justify-content: flex-end !important;",
+    "  align-items: center !important;",
+    "  gap: 0 !important;",
+    "  margin-left: auto !important;",
+    "  padding: 0 !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] > * > *,",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] button,",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] [role='button'] {",
+    "  margin: 0 !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] button,",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-actions] [role='button'] {",
+    "  padding-left: 4px !important;",
+    "  padding-right: 4px !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-search-host] {",
+    "  display: none !important;",
+    "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-back-room] {",
     "  margin-left: 32px !important;",
     "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-menu] {",
-    "  transform: translateX(-28px) !important;",
+    "  transform: none !important;",
     "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-whatsweb-chat-search] {",
     "  display: none !important;",
@@ -1457,13 +1488,25 @@
     for (var i = 0; i < marked.length; i++) delete marked[i].dataset.whatswebChatMenu;
     var searches = document.querySelectorAll("[data-whatsweb-chat-search]");
     for (var s = 0; s < searches.length; s++) delete searches[s].dataset.whatswebChatSearch;
+    var searchHosts = document.querySelectorAll("[data-whatsweb-chat-search-host]");
+    for (var h = 0; h < searchHosts.length; h++) delete searchHosts[h].dataset.whatswebChatSearchHost;
+    var actions = document.querySelectorAll("[data-whatsweb-chat-actions]");
+    for (var a = 0; a < actions.length; a++) delete actions[a].dataset.whatswebChatActions;
     if (!header || document.documentElement.dataset.pane !== "chat") return;
+    var cluster = header.lastElementChild;
+    if (cluster && cluster !== header.firstElementChild) cluster.dataset.whatswebChatActions = "1";
     var buttons = header.querySelectorAll("button, [role='button']");
     var menu = null;
     var menuRight = -1;
     for (var b = 0; b < buttons.length; b++) {
       var button = buttons[b];
-      if (controlKind(button) === "search") button.dataset.whatswebChatSearch = "1";
+      if (controlKind(button) === "search") {
+        button.dataset.whatswebChatSearch = "1";
+        var row = cluster && cluster.firstElementChild ? cluster.firstElementChild : cluster;
+        var host = button.parentElement;
+        while (host && host !== row && host.parentElement !== row) host = host.parentElement;
+        if (host && host !== row) host.dataset.whatswebChatSearchHost = "1";
+      }
       var rect = button.getBoundingClientRect();
       if (button.dataset.whatswebChatSearch || rect.width < 8 || rect.right <= menuRight) continue;
       menu = button;

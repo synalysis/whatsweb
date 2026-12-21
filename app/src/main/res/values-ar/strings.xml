@@ -7,9 +7,9 @@
     <string name="welcome_point_layout_title">عمود واحد</string>
     <string name="welcome_point_layout_body">قائمة الدردشات والمحادثة المفتوحة تتناوبان على ملء الشاشة. على الجهاز اللوحي يمكنك إيقاف ذلك والإبقاء على الاثنين.</string>
     <string name="welcome_point_privacy_title">لا يُضاف شيء إضافي</string>
-    <string name="welcome_point_privacy_body">لا يوجد حساب ChatMate ولا تحليلات. الرسائل ما زالت تمر عبر واتساب، وهي خدمة مملوكة.</string>
+    <string name="welcome_point_privacy_body">لا يوجد حساب ChatPair ولا تحليلات. الرسائل ما زالت تمر عبر واتساب، وهي خدمة مملوكة.</string>
     <string name="welcome_continue">فتح الرفيق</string>
-    <string name="welcome_disclaimer">ChatMate برنامج حر. إنه ليس واتساب، وليس تابعًا لشركة WhatsApp LLC.</string>
+    <string name="welcome_disclaimer">ChatPair برنامج حر. إنه ليس واتساب، وليس تابعًا لشركة WhatsApp LLC.</string>
 
     <string name="title_link">ربط جهاز</string>
     <string name="title_chats">الدردشات</string>
@@ -42,7 +42,7 @@
     <string name="share_dismiss">تجاهل</string>
     <string name="share_copied">تم النسخ</string>
     <string name="share_saved">حُفظ الملف المشارَك في التنزيلات. أرفقه من الدردشة.</string>
-    <string name="share_saved_private">حُفظ الملف المشارَك في مجلد ChatMate.</string>
+    <string name="share_saved_private">حُفظ الملف المشارَك في مجلد ChatPair.</string>
     <string name="share_failed">تعذر الاحتفاظ بذلك الملف المشارَك.</string>
 
     <string name="settings_title">الإعدادات</string>
@@ -59,13 +59,13 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="pref_lock">قفل التطبيق</string>
-    <string name="pref_lock_hint">يطلب قفل هذا الجهاز عندما يعود ChatMate إلى المقدمة.</string>
+    <string name="pref_lock_hint">يطلب قفل هذا الجهاز عندما يعود ChatPair إلى المقدمة.</string>
     <string name="pref_secure">إخفاء من الأخيرة</string>
     <string name="pref_secure_hint">يفرغ معاينة التطبيقات الأخيرة ويمنع لقطات الشاشة.</string>
     <string name="pref_links">فتح روابط واتساب هنا</string>
-    <string name="pref_links_hint">يتعامل مع روابط wa.me والدردشات في ChatMate.</string>
+    <string name="pref_links_hint">يتعامل مع روابط wa.me والدردشات في ChatPair.</string>
     <string name="links_heading">الحسابات</string>
-    <string name="links_hint">يحتفظ كل حساب بجلسته المرتبطة. التبديل يعيد تحميل ChatMate.</string>
+    <string name="links_hint">يحتفظ كل حساب بجلسته المرتبطة. التبديل يعيد تحميل ChatPair.</string>
     <string name="link_main">الرئيسي</string>
     <string name="link_add">إضافة حساب</string>
     <string name="link_add_title">سمِّ هذا الحساب</string>
@@ -77,9 +77,9 @@
     <string name="link_rename_confirm">إعادة تسمية</string>
     <string name="link_remove">إزالة هذا الحساب</string>
     <string name="link_remove_title">إزالة هذا الحساب؟</string>
-    <string name="link_remove_body">يؤدي هذا إلى تسجيل خروج هذا الحساب وإزالته من ChatMate. تبقى حساباتك الأخرى مرتبطة.</string>
+    <string name="link_remove_body">يؤدي هذا إلى تسجيل خروج هذا الحساب وإزالته من ChatPair. تبقى حساباتك الأخرى مرتبطة.</string>
     <string name="link_remove_confirm">إزالة</string>
-    <string name="link_limit">لدى ChatMate بالفعل أكبر عدد من الحسابات يمكنه الاحتفاظ به.</string>
+    <string name="link_limit">لدى ChatPair بالفعل أكبر عدد من الحسابات يمكنه الاحتفاظ به.</string>
     <string name="link_needs_android">يحتاج حساب آخر إلى Android 9 أو أحدث.</string>
     <string name="session_clear">محو هذا الربط</string>
     <string name="session_clear_title">محو هذا الربط؟</string>
@@ -91,7 +91,7 @@
     <string name="about_license">مرخّص بموجب GPL-3.0-or-later.</string>
     <string name="about_disclaimer">مستقل عن واتساب. الصفحة نفسها هي رفيق واتساب ويب الرسمي.</string>
     <string name="about_notifications">التنبيهات في الخلفية غير متاحة. هذا التطبيق لا يشغّل خدمة الدفع من واتساب.</string>
-    <string name="lock_title">فتح قفل ChatMate</string>
+    <string name="lock_title">فتح قفل ChatPair</string>
     <string name="lock_subtitle">أكّد أنك أنت لعرض الرفيق.</string>
     <string name="lock_button">فتح القفل</string>
     <string name="lock_unavailable">هذا الجهاز لا يستطيع تأكيد قفل، لذا أُوقف قفل التطبيق.</string>
@@ -99,7 +99,7 @@
 
     <string name="download_started">بدأ التنزيل</string>
     <string name="download_saved">حُفظ في التنزيلات</string>
-    <string name="download_saved_private">حُفظ في مجلد ChatMate</string>
+    <string name="download_saved_private">حُفظ في مجلد ChatPair</string>
     <string name="download_failed">تعذر حفظ ذلك الملف</string>
     <string name="download_too_large">ذلك الملف أكبر من أن يُحفظ من الصفحة</string>
     <string name="no_browser">لا يوجد متصفح متاح لهذا الرابط</string>

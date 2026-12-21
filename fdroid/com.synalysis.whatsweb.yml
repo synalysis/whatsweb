@@ -7,14 +7,14 @@ Categories:
   - Messaging
 
 License: GPL-3.0-or-later
-AuthorName: ChatMate contributors
+AuthorName: ChatPair contributors
 
 SourceCode: https://github.com/synalysis/whatsweb
 IssueTracker: https://github.com/synalysis/whatsweb/issues
 Changelog: https://github.com/synalysis/whatsweb/releases
 
-Name: ChatMate
-AutoName: ChatMate
+Name: ChatPair
+AutoName: ChatPair
 Summary: When you want your WhatsApp chats on this phone or tablet
 
 RepoType: git
