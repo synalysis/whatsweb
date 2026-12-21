@@ -47,7 +47,7 @@ internal class CompanionNotifications(
         val open = pending(ACTION_OPEN, tag, 0, null)
         val dismiss = pending(ACTION_DISMISS, tag, 1, null)
         val builder = NotificationCompat.Builder(app, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_chatpair_notification)
             .setContentTitle(notification.title)
             .setContentText(notification.text)
             .setAutoCancel(true)
