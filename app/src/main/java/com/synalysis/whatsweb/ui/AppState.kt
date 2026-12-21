@@ -15,6 +15,7 @@ import java.util.WeakHashMap
 class AppState {
     var pane by mutableStateOf("list")
     var infoOpen by mutableStateOf(false)
+    var statusComposer by mutableStateOf(false)
     var linked by mutableStateOf<Boolean?>(null)
     var onCall by mutableStateOf(false)
     var selfPhone by mutableStateOf<String?>(null)

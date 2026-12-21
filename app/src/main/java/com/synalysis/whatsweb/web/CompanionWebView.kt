@@ -28,6 +28,11 @@ import java.io.ByteArrayInputStream
 class WebHost(
     val openExternal: (String) -> Unit,
     val openFileChooser: (ValueCallback<Array<Uri>>?, WebChromeClient.FileChooserParams?) -> Unit,
+    val openPickedFiles: (
+        mimeTypes: Array<String>?,
+        multiple: Boolean,
+        onPicked: (Array<Uri>?) -> Unit,
+    ) -> Unit,
     val requestWebPermissions: (PermissionRequest, Array<String>) -> Unit,
     val requestCapture: (
         camera: Boolean,

@@ -284,23 +284,25 @@ fun BrowserScreen(
                         }
                     }
                 }
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(
-                            top = (8f + (prefs.textZoom - 100) * 0.33f).dp,
-                            end = 4.dp,
-                        ),
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                    shadowElevation = 1.dp,
-                ) {
-                    IconButton(onClick = onOpenSettings) {
-                        Icon(
-                            Icons.Filled.Settings,
-                            stringResource(R.string.cd_settings),
-                            modifier = Modifier.size((24f * prefs.textZoom / 100f).dp),
-                        )
+                if (!state.statusComposer) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(
+                                top = (8f + (prefs.textZoom - 100) * 0.33f).dp,
+                                end = 4.dp,
+                            ),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        shadowElevation = 1.dp,
+                    ) {
+                        IconButton(onClick = onOpenSettings) {
+                            Icon(
+                                Icons.Filled.Settings,
+                                stringResource(R.string.cd_settings),
+                                modifier = Modifier.size((24f * prefs.textZoom / 100f).dp),
+                            )
+                        }
                     }
                 }
                 if (state.onCall) {

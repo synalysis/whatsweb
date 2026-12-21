@@ -75,6 +75,9 @@
     "html[data-whatsweb='phone'][data-pane='list']:not([data-opening]) [data-whatsweb-chatcol] {",
     "  display: none !important;",
     "}",
+    "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='intro-panel'] {",
+    "  visibility: hidden !important;",
+    "}",
     "html[data-whatsweb='phone'][data-pane='list'] [data-testid='drawer-left'] {",
     "  position: absolute !important;",
     "  left: 0 !important;",
@@ -86,15 +89,77 @@
     "  transform: none !important;",
     "  flex: 1 1 auto !important;",
     "}",
-    "html[data-whatsweb='phone'] [data-testid='drawer-middle'],",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='drawer-left'] {",
     "  display: none !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='drawer-middle'] {",
+    "  display: none !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='drawer-middle'][data-whatsweb-drawer='1'] {",
+    "  display: flex !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='profile-drawer'],",
+    "html[data-whatsweb='phone'] [data-testid='profile-drawer-header'] {",
+    "  box-sizing: border-box !important;",
+    "  width: 100% !important;",
+    "  min-width: 0 !important;",
+    "  max-width: 100% !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='profile-drawer'] {",
+    "  overflow-x: hidden !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-whatsweb-profile-fit] {",
+    "  box-sizing: border-box !important;",
+    "  min-width: 0 !important;",
+    "  max-width: 100% !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-whatsweb-profile-fit] > * {",
+    "  box-sizing: border-box !important;",
+    "  width: 100% !important;",
+    "  min-width: 0 !important;",
+    "  max-width: 100% !important;",
     "}",
     "html[data-whatsweb='phone'] [data-testid='drawer-fullscreen'] {",
     "  left: 0 !important;",
     "  right: 0 !important;",
     "  width: 100% !important;",
     "  max-width: none !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-whatsweb-status-lift] {",
+    "  z-index: 1200 !important;",
+    "}",
+    "html[data-whatsweb='phone'][data-whatsweb-status-composer='1'] [data-testid='drawer-middle'],",
+    "html[data-whatsweb='phone'][data-whatsweb-status-composer='1'] [data-testid='drawer-middle'][data-whatsweb-drawer='1'] {",
+    "  display: none !important;",
+    "}",
+    "html[data-whatsweb-status-composer='1'] #whatsweb-tabbar {",
+    "  display: none !important;",
+    "}",
+    "#whatsweb-status-back {",
+    "  position: fixed;",
+    "  left: 4px;",
+    "  top: 8px;",
+    "  z-index: 1250;",
+    "  width: 40px;",
+    "  height: 40px;",
+    "  border: 0;",
+    "  border-radius: 20px;",
+    "  padding: 0;",
+    "  display: none;",
+    "  align-items: center;",
+    "  justify-content: center;",
+    "  background: rgba(255, 255, 255, 0.94);",
+    "  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);",
+    "  color: #111;",
+    "}",
+    "html[data-whatsweb='phone'][data-whatsweb-status-empty='1'] #whatsweb-status-back {",
+    "  display: flex;",
+    "}",
+    "@media (prefers-color-scheme: dark) {",
+    "  #whatsweb-status-back {",
+    "    background: rgba(32, 32, 32, 0.94);",
+    "    color: #f2f2f2;",
+    "  }",
     "}",
     "html[data-whatsweb='phone'] [data-testid='status-header'] {",
     "  width: 68px !important;",
@@ -258,7 +323,7 @@
     "  padding-right: 52px !important;",
     "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='conversation-header'] {",
-    "  padding-right: 40px !important;",
+    "  padding-right: 56px !important;",
     "  column-gap: 0 !important;",
     "}",
     "html[data-whatsweb='phone'][data-pane='chat'] [data-testid='conversation-info-header'] {",
@@ -323,7 +388,8 @@
     "  z-index: 1100 !important;",
     "}",
     "html[data-whatsweb='phone'][data-whatsweb-drawer='1'] #whatsweb-tabbar,",
-    "html[data-whatsweb-call='1'] #whatsweb-tabbar {",
+    "html[data-whatsweb-call='1'] #whatsweb-tabbar,",
+    "html[data-whatsweb-advertise='1'] #whatsweb-tabbar {",
     "  display: none !important;",
     "}",
     "html[data-whatsweb-call='1'] video {",
@@ -372,6 +438,33 @@
     "  box-sizing: border-box !important;",
     "  width: auto !important;",
     "  max-width: calc(100% - 32px) !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='export-chat-modal'] {",
+    "  box-sizing: border-box !important;",
+    "  width: calc(100% - 32px) !important;",
+    "  max-width: calc(100% - 32px) !important;",
+    "  min-width: 0 !important;",
+    "  height: auto !important;",
+    "  max-height: calc(100vh - 24px) !important;",
+    "  overflow: auto !important;",
+    "  margin-left: auto !important;",
+    "  margin-right: auto !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='advertise-modal'] {",
+    "  box-sizing: border-box !important;",
+    "  width: calc(100% - 32px) !important;",
+    "  max-width: calc(100% - 32px) !important;",
+    "  min-width: 0 !important;",
+    "  height: auto !important;",
+    "  max-height: calc(100vh - 24px) !important;",
+    "  overflow: auto !important;",
+    "  margin-left: auto !important;",
+    "  margin-right: auto !important;",
+    "}",
+    "html[data-whatsweb='phone'] [data-testid='confirm-popup']:has([data-testid='advertise-modal']) {",
+    "  height: auto !important;",
+    "  max-height: none !important;",
+    "  overflow: visible !important;",
     "}",
     "html[data-whatsweb-login='1'] [data-testid='link_device_landing_get_started_link'],",
     "html[data-whatsweb-login='1'] [data-testid='link_device_landing_get_started_link'] *,",
@@ -789,22 +882,91 @@
     return "";
   }
 
-  function findKind(kind) {
+  function isNewChatButton(button) {
+    if (!button || controlKind(button) !== "plus") return false;
+    var plusLabel = String(button.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (plusLabel && plusLabel !== "new chat" && plusLabel.indexOf("new chat") === -1) return false;
+    return true;
+  }
+
+  function parkedPlus() {
+    var fabs = document.querySelector("#whatsweb-tabbar [data-whatsweb-slot='fabs']");
+    if (!fabs) return null;
+    var buttons = fabs.querySelectorAll("button, [role='button']");
+    for (var i = 0; i < buttons.length; i++) {
+      if (isNewChatButton(buttons[i]) && buttons[i].isConnected) return buttons[i];
+    }
+    return null;
+  }
+
+  function shownPlus(button) {
+    if (!isNewChatButton(button) || !button.isConnected) return false;
+    return window.getComputedStyle(button).display !== "none";
+  }
+
+  function livePlus() {
     var buttons = document.querySelectorAll("button, [role='button']");
     for (var i = 0; i < buttons.length; i++) {
-      if (controlKind(buttons[i]) !== kind) continue;
-      if (kind === "calls") {
-        var label = String(buttons[i].getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
-        if (buttons[i].disabled || buttons[i].getAttribute("aria-disabled") === "true") continue;
-        if (label && label !== "calls" && label !== "call") continue;
-      }
-      if (kind === "plus") {
-        var plusLabel = String(buttons[i].getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
-        if (plusLabel && plusLabel !== "new chat" && plusLabel.indexOf("new chat") === -1) continue;
-      }
+      if (!shownPlus(buttons[i])) continue;
+      if (buttons[i].closest && buttons[i].closest("#whatsweb-tabbar")) continue;
       return buttons[i];
     }
     return null;
+  }
+
+  function revealPlus(button) {
+    if (!button) return;
+    if (button.dataset) delete button.dataset.whatswebNavhide;
+    button.style.removeProperty("display");
+  }
+
+  function hideExtraPlus(keep) {
+    revealPlus(keep);
+    var buttons = document.querySelectorAll("button, [role='button']");
+    for (var i = 0; i < buttons.length; i++) {
+      var button = buttons[i];
+      if (button === keep || !isNewChatButton(button)) continue;
+      if (button.closest && button.closest("#whatsweb-tabbar")) continue;
+      button.dataset.whatswebNavhide = "1";
+      button.style.setProperty("display", "none", "important");
+    }
+  }
+
+  function findKind(kind) {
+    var roots = [];
+    var scoped = kind === "chats" || kind === "status" || kind === "calls";
+    var rail = navRail();
+    var bar = document.getElementById("whatsweb-tabbar");
+    if (scoped && rail) roots.push(rail);
+    if (scoped && bar) roots.push(bar);
+    if (!roots.length) roots.push(document);
+    if (kind === "plus") {
+      // WhatsApp recreates New chat after Updates. Keep that live button,
+      // and only fall back to the parked one when the page has not replaced it.
+      var live = livePlus();
+      if (live) return live;
+      var parked = parkedPlus();
+      if (parked) return parked;
+    }
+    var hiddenPlus = null;
+    for (var r = 0; r < roots.length; r++) {
+      var buttons = roots[r].querySelectorAll("button, [role='button']");
+      for (var i = 0; i < buttons.length; i++) {
+        if (controlKind(buttons[i]) !== kind) continue;
+        if (kind === "calls") {
+          var label = String(buttons[i].getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+          if (buttons[i].disabled || buttons[i].getAttribute("aria-disabled") === "true") continue;
+          if (label && label !== "calls" && label !== "call") continue;
+        }
+        if (kind === "plus") {
+          if (!isNewChatButton(buttons[i])) continue;
+          if (!hiddenPlus) hiddenPlus = buttons[i];
+          continue;
+        }
+        return buttons[i];
+      }
+    }
+    return hiddenPlus;
   }
 
   function trackMoved(el) {
@@ -874,7 +1036,10 @@
     var kind = controlKind(el);
     var kids = slot.querySelectorAll("button, [role='button']");
     for (var i = 0; i < kids.length; i++) {
-      if (kids[i] !== el && kind && kind !== "optional" && controlKind(kids[i]) === kind) kids[i].remove();
+      if (kids[i] !== el && kind && kind !== "optional" && controlKind(kids[i]) === kind) {
+        clearMovedStyle(kids[i]);
+        restoreHome(kids[i]);
+      }
     }
     rememberHome(el);
     trackMoved(el);
@@ -1003,6 +1168,16 @@
     return drawer;
   }
 
+  // Mid drawer stays display:none until it is marked, so size checks cannot see it.
+  function filledMidDrawer() {
+    var drawer = document.querySelector("[data-testid='drawer-middle']");
+    if (!drawer) return null;
+    if (!drawer.querySelector("button, [role='button'], input, textarea, [contenteditable='true']")) return null;
+    var text = (drawer.textContent || "").replace(/\s+/g, " ").trim();
+    if (text.length < 12) return null;
+    return drawer;
+  }
+
   function closeInfoDrawer() {
     var drawer = visibleDrawer("drawer-right");
     if (!drawer) return false;
@@ -1114,6 +1289,10 @@
     clearOverlay();
     var chat = visibleDrawer("new-chat-drawer");
     if (chat) markDrawer(chat, document.querySelector("[data-testid='drawer-left']"));
+    var right = visibleDrawer("drawer-right");
+    if (right) markDrawer(right, right);
+    var mid = filledMidDrawer();
+    if (mid) markDrawer(mid, mid);
     var sheet = visibleSideDrawer();
     if (sheet) {
       var shell = sheet.closest
@@ -1121,8 +1300,8 @@
         : null;
       markDrawer(sheet, shell || sheet);
     }
-    if (chat || sheet) document.documentElement.dataset.whatswebDrawer = "1";
-    reportCover(!!sheet);
+    if (chat || right || mid || sheet) document.documentElement.dataset.whatswebDrawer = "1";
+    reportCover(!!(right || mid || sheet));
   }
 
   function labelTab(bar, name, text) {
@@ -1142,6 +1321,38 @@
     else delete slot.dataset.whatswebSelected;
   }
 
+  function chatSearchVisible() {
+    var nodes = document.querySelectorAll("[contenteditable='true'], input, [role='textbox']");
+    for (var i = 0; i < nodes.length; i++) {
+      var label = (
+        (nodes[i].getAttribute("aria-label") || "") + " " +
+        (nodes[i].getAttribute("title") || "") + " " +
+        (nodes[i].getAttribute("placeholder") || "") + " " +
+        (nodes[i].getAttribute("data-tab") || "")
+      ).toLowerCase();
+      if (label.indexOf("search") < 0) continue;
+      var box = nodes[i].getBoundingClientRect();
+      if (box.width < 40 || box.height < 12 || box.bottom < 0 || box.top > window.innerHeight) continue;
+      var hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (hit && (hit === nodes[i] || nodes[i].contains(hit) || hit.contains(nodes[i]))) return true;
+    }
+    return false;
+  }
+
+  function closeAdvertiseModal() {
+    var modal = document.querySelector("[data-testid='advertise-modal']");
+    if (!modal) return false;
+    var buttons = modal.querySelectorAll("button, [role='button']");
+    for (var i = 0; i < buttons.length; i++) {
+      var label = ((buttons[i].textContent || "") + " " + (buttons[i].getAttribute("aria-label") || "")).replace(/\s+/g, " ").trim().toLowerCase();
+      if (label === "cancel" || label.indexOf("cancel") === 0) {
+        buttons[i].click();
+        return true;
+      }
+    }
+    return false;
+  }
+
   function placeBottomNav() {
     var header = navRail();
     if (!header) return false;
@@ -1157,7 +1368,11 @@
       if (bg && bg !== "transparent" && bg !== "rgba(0, 0, 0, 0)") bar.style.backgroundColor = bg;
     }
     park(chats, bar.querySelector("[data-whatsweb-slot='chats']"));
-    park(status, bar.querySelector("[data-whatsweb-slot='status']"));
+    // Status posting rewrites a parked Updates button into a control that no
+    // longer switches tabs. Leave that button in the rail while the composer
+    // is open, then park it again after the composer closes.
+    if (statusComposerNode()) releaseParkedStatus();
+    else park(status, bar.querySelector("[data-whatsweb-slot='status']"));
     var callsSlot = bar.querySelector("[data-whatsweb-slot='calls']");
     if (calls && callsSlot) {
       callsSlot.style.display = "";
@@ -1178,7 +1393,9 @@
     var fabs = bar.querySelector("[data-whatsweb-slot='fabs']");
     var meta = findKind("meta");
     var plus = findKind("plus");
+    if (fabs) fabs.style.display = chatSearchVisible() ? "" : "none";
     if (plus) park(plus, fabs);
+    hideExtraPlus(plus);
     if (meta && window.__whatswebHideAi) {
       meta.style.setProperty("display", "none", "important");
       meta.dataset.whatswebHideAi = "1";
@@ -1261,6 +1478,25 @@
     }
   }
 
+  function releaseParkedStatus() {
+    var bar = document.getElementById("whatsweb-tabbar");
+    var slot = bar && bar.querySelector("[data-whatsweb-slot='status']");
+    var button = slot && slot.querySelector("button, [role='button']");
+    if (!button) return;
+    clearMovedStyle(button);
+    restoreHome(button);
+  }
+
+  function watchStatusComposer() {
+    if (window.__whatswebComposerObserver) return;
+    var observer = new MutationObserver(function () {
+      if (!window.__whatswebPhone) return;
+      if (statusComposerNode()) releaseParkedStatus();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    window.__whatswebComposerObserver = observer;
+  }
+
   function watchPage() {
     var observer = window.__whatswebPageObserver;
     if (!observer) {
@@ -1279,11 +1515,19 @@
 
   var reportedPane = "";
   var reportedCover = false;
+  var reportedComposer = false;
   function reportCover(open) {
     open = !!open;
     if (open === reportedCover) return;
     reportedCover = open;
     postHost({ type: "cover", open: open });
+  }
+
+  function reportComposer(open) {
+    open = !!open;
+    if (open === reportedComposer) return;
+    reportedComposer = open;
+    postHost({ type: "composer", open: open });
   }
 
   function reportPane() {
@@ -1450,6 +1694,66 @@
     if (banner) banner.style.display = "none";
   }
 
+  function buttonIconTitles(button) {
+    var titles = [];
+    function add(value) {
+      var token = String(value || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (token && titles.indexOf(token) < 0) titles.push(token);
+    }
+    if (!button) return titles;
+    var icons = button.querySelectorAll("[data-icon]");
+    for (var i = 0; i < icons.length; i++) add(icons[i].getAttribute("data-icon"));
+    var svgTitles = button.querySelectorAll("svg title");
+    for (var t = 0; t < svgTitles.length; t++) add(svgTitles[t].textContent);
+    return titles;
+  }
+
+  function titlesHave(titles, name) {
+    return titles.indexOf(name) >= 0;
+  }
+
+  function isCallHeaderButton(button) {
+    var titles = buttonIconTitles(button);
+    var aria = String(button.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (titlesHave(titles, "ic-call") || titlesHave(titles, "ic-call-filled") || titlesHave(titles, "ic-videocam") || titlesHave(titles, "ic-videocam-filled")) return true;
+    return aria === "voice call" || aria === "video call" || aria === "group voice call" || aria === "group video call";
+  }
+
+  function chatCallingUnsupported(header) {
+    if (window.__whatswebHideCalls !== false) return true;
+    var buttons = header.querySelectorAll("button, [role='button']");
+    var voice = false;
+    var video = false;
+    var dropdown = false;
+    var group = false;
+    for (var i = 0; i < buttons.length; i++) {
+      var button = buttons[i];
+      var titles = buttonIconTitles(button);
+      var aria = String(button.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+      var isVoice = aria === "voice call" || aria === "group voice call" || titlesHave(titles, "ic-call") || titlesHave(titles, "ic-call-filled");
+      var isVideo = aria === "video call" || aria === "group video call" || titlesHave(titles, "ic-videocam") || titlesHave(titles, "ic-videocam-filled");
+      if (aria.indexOf("group ") === 0) group = true;
+      if (isVoice && !isVideo) voice = true;
+      if (isVideo) {
+        video = true;
+        if (titlesHave(titles, "ic-arrow-drop-down") || titlesHave(titles, "ic-chevron-down") || button.querySelectorAll("svg").length > 1) dropdown = true;
+      }
+    }
+    // Supported 1:1 chats show separate voice and video buttons.
+    if (voice && video && !dropdown) {
+      window.__whatswebChatCalling = "available";
+      return false;
+    }
+    // Unsupported 1:1 chats show a camera dropdown that opens the desktop-app prompt.
+    if (dropdown && video && !voice && !group) {
+      window.__whatswebChatCalling = "upsell";
+      return true;
+    }
+    // Group headers always use the camera dropdown. Reuse the last 1:1 observation.
+    if (dropdown && video && group) return window.__whatswebChatCalling === "upsell";
+    return false;
+  }
+
   function hideChatCalls() {
     var previous = document.querySelectorAll("[data-whatsweb-hide-call]");
     for (var i = 0; i < previous.length; i++) delete previous[i].dataset.whatswebHideCall;
@@ -1457,10 +1761,11 @@
     for (var j = 0; j < previousList.length; j++) delete previousList[j].dataset.whatswebHideList;
     var header = document.querySelector("[data-testid='conversation-header']");
     if (!header) return;
+    var hideCalls = chatCallingUnsupported(header);
     var buttons = header.querySelectorAll("button, [role='button']");
     for (var b = 0; b < buttons.length; b++) {
       var icon = iconName(buttons[b]);
-      if (window.__whatswebHideCalls !== false && (icon === "ic-call" || icon === "ic-call-filled" || icon === "ic-videocam" || icon === "ic-videocam-filled")) {
+      if (hideCalls && isCallHeaderButton(buttons[b])) {
         buttons[b].dataset.whatswebHideCall = "1";
       }
       if (window.__whatswebPhone && icon === "ic-switch-account") {
@@ -1720,19 +2025,151 @@
     }
   }
 
+  function clearProfileFit() {
+    var fitted = document.querySelectorAll("[data-whatsweb-profile-fit]");
+    for (var i = 0; i < fitted.length; i++) {
+      fitted[i].style.removeProperty("min-width");
+      fitted[i].style.removeProperty("max-width");
+      fitted[i].style.removeProperty("width");
+      fitted[i].style.removeProperty("padding-left");
+      fitted[i].style.removeProperty("padding-right");
+      delete fitted[i].dataset.whatswebProfileFit;
+    }
+  }
+
+  function fitProfileDrawer() {
+    if (!window.__whatswebPhone) {
+      clearProfileFit();
+      return;
+    }
+    var pane = document.querySelector("[data-testid='profile-drawer']");
+    if (!pane) {
+      clearProfileFit();
+      return;
+    }
+    var limit = pane.clientWidth || window.innerWidth;
+    if (limit < 40) limit = window.innerWidth;
+    var nodes = pane.querySelectorAll("div, header, section, form");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.dataset.whatswebProfileFit) continue;
+      var style = window.getComputedStyle(el);
+      var min = parseFloat(style.minWidth) || 0;
+      var specified = parseFloat(style.width) || 0;
+      var pad = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      var box = el.getBoundingClientRect();
+      var wide = specified >= 380 || box.width >= 380 || box.right > window.innerWidth + 2;
+      if (min < 400 && pad < 80 && !wide) continue;
+      if (box.width < 80 && box.height < 80) continue;
+      el.dataset.whatswebProfileFit = "1";
+      if (min >= 400 || wide) {
+        el.style.setProperty("min-width", "0", "important");
+        el.style.setProperty("max-width", "100%", "important");
+      }
+      if (specified >= 380) el.style.setProperty("width", "100%", "important");
+      if (pad >= 80) {
+        el.style.setProperty("padding-left", "16px", "important");
+        el.style.setProperty("padding-right", "16px", "important");
+      }
+    }
+    var edits = pane.querySelectorAll("button, [role='button']");
+    for (var e = 0; e < edits.length; e++) {
+      var label = ((edits[e].innerText || "") + "").replace(/\s+/g, " ").trim();
+      if (label !== "Edit") continue;
+      var row = edits[e].parentElement;
+      if (!row || window.getComputedStyle(row).display !== "flex") continue;
+      row.style.setProperty("flex-wrap", "wrap", "important");
+      row.style.setProperty("align-items", "center", "important");
+      row.style.setProperty("gap", "8px", "important");
+      var chip = edits[e].previousElementSibling;
+      if (!chip) continue;
+      chip.style.setProperty("min-width", "0", "important");
+      chip.style.setProperty("max-width", "calc(100% - 88px)", "important");
+      chip.style.setProperty("flex", "1 1 auto", "important");
+    }
+  }
+
+  function placeMidDrawerRoom() {
+    var marked = document.querySelectorAll("[data-whatsweb-mid-shift]");
+    for (var i = 0; i < marked.length; i++) {
+      clearShift(marked[i]);
+      delete marked[i].dataset.whatswebMidShift;
+    }
+    if (!window.__whatswebPhone || !window.__whatswebQuiet) return;
+    var mid = document.querySelector("[data-testid='drawer-middle'][data-whatsweb-drawer='1']");
+    if (!mid) return;
+    var buttons = mid.querySelectorAll("button, [role='button']");
+    var edge = null;
+    var edgeRight = -1;
+    var row = null;
+    for (var b = 0; b < buttons.length; b++) {
+      var rect = buttons[b].getBoundingClientRect();
+      if (rect.width < 8 || rect.top > 72 || rect.bottom < 0) continue;
+      if (rect.right > edgeRight) {
+        edge = buttons[b];
+        edgeRight = rect.right;
+      }
+      var candidate = buttons[b].parentElement;
+      while (candidate && candidate !== mid && candidate !== document.body) {
+        var parentRect = candidate.getBoundingClientRect();
+        if (parentRect.width > 200 && parentRect.height > 0 && parentRect.height < 96 && parentRect.top < 80) break;
+        candidate = candidate.parentElement;
+      }
+      if (candidate && candidate !== mid && candidate !== document.body) row = candidate;
+    }
+    if (row) row.dataset.whatswebQuietRoom = "1";
+    if (!edge) return;
+    var target = window.innerWidth - 56;
+    var shift = target - edge.getBoundingClientRect().right;
+    edge.dataset.whatswebMidShift = "1";
+    if (Math.abs(shift) < 0.5) return;
+    setShift(edge, readTranslateX(edge) + shift);
+  }
+
   function fitDialogs() {
     var previous = document.querySelectorAll("[data-whatsweb-dialog]");
     for (var i = 0; i < previous.length; i++) {
       previous[i].style.top = "";
       delete previous[i].dataset.whatswebDialog;
     }
-    if (!window.__whatswebPhone) return;
+    if (!window.__whatswebPhone) {
+      delete document.documentElement.dataset.whatswebAdvertise;
+      return;
+    }
+    var exportModal = document.querySelector("[data-testid='export-chat-modal']");
+    if (exportModal) {
+      exportModal.dataset.whatswebDialog = "1";
+      var exportBox = exportModal.getBoundingClientRect();
+      var exportTop = exportBox.top;
+      if (exportTop < 12) exportTop = 12;
+      var exportLimit = window.innerHeight - 12;
+      if (exportTop + Math.min(exportBox.height, exportLimit - 12) > exportLimit) {
+        exportTop = Math.max(12, exportLimit - Math.min(exportBox.height, exportLimit - 12));
+      }
+      exportModal.style.top = exportTop + "px";
+    }
+    var advertiseModal = document.querySelector("[data-testid='advertise-modal']");
+    if (advertiseModal) {
+      document.documentElement.dataset.whatswebAdvertise = "1";
+      advertiseModal.dataset.whatswebDialog = "1";
+      var advertiseBox = advertiseModal.getBoundingClientRect();
+      var advertiseTop = advertiseBox.top;
+      if (advertiseTop < 12) advertiseTop = 12;
+      var advertiseLimit = window.innerHeight - 12;
+      if (advertiseTop + Math.min(advertiseBox.height, advertiseLimit - 12) > advertiseLimit) {
+        advertiseTop = Math.max(12, advertiseLimit - Math.min(advertiseBox.height, advertiseLimit - 12));
+      }
+      advertiseModal.style.top = advertiseTop + "px";
+    } else {
+      delete document.documentElement.dataset.whatswebAdvertise;
+    }
     var roots = document.querySelectorAll("[role='dialog'], [data-testid='popup'], [data-testid='confirm-popup']");
     for (var r = 0; r < roots.length; r++) {
       var nodes = roots[r].querySelectorAll("div, section");
       var card = null;
       var cardWidth = Infinity;
       for (var n = 0; n < nodes.length; n++) {
+        if (nodes[n].closest && nodes[n].closest("[data-testid='export-chat-modal'], [data-testid='advertise-modal']")) continue;
         var box = nodes[n].getBoundingClientRect();
         if (box.height < 100 || box.height > window.innerHeight * 0.92) continue;
         if (box.width < window.innerWidth * 0.45) continue;
@@ -1938,7 +2375,223 @@
     if (window.__whatswebSetDomCall) window.__whatswebSetDomCall(active);
   }
 
+  var hadConversation = false;
+
+  function introPanelVisible() {
+    var intro = document.querySelector("[data-testid='intro-panel']");
+    if (!intro) return false;
+    var box = intro.getBoundingClientRect();
+    return box.width > 20 && box.height > 20;
+  }
+
+  function syncClosedChat() {
+    var header = document.querySelector("[data-testid='conversation-header']");
+    if (header) {
+      hadConversation = true;
+      return false;
+    }
+    if (!window.__whatswebPhone) return false;
+    if (document.documentElement.dataset.pane !== "chat") return false;
+    if (document.documentElement.dataset.opening) return false;
+    if (!hadConversation || !introPanelVisible()) return false;
+    hadConversation = false;
+    delete document.documentElement.dataset.opening;
+    document.documentElement.dataset.pane = "list";
+    layoutPanes();
+    followPage();
+    window.dispatchEvent(new Event("resize"));
+    reportPane();
+    return true;
+  }
+
+  function followClosedChat() {
+    window.__whatswebCloseUntil = performance.now() + 1200;
+    if (window.__whatswebCloseFollow) return;
+    window.__whatswebCloseFollow = true;
+    function tick() {
+      syncClosedChat();
+      if (performance.now() < window.__whatswebCloseUntil) window.requestAnimationFrame(tick);
+      else window.__whatswebCloseFollow = false;
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  function watchClosedChat() {
+    var observer = window.__whatswebClosedChatObserver;
+    if (!observer) {
+      observer = new MutationObserver(function () {
+        if (!window.__whatswebPhone) return;
+        syncClosedChat();
+      });
+      window.__whatswebClosedChatObserver = observer;
+    }
+    var chat = document.querySelector("[data-whatsweb-role='chat']") || document.getElementById("main");
+    if (!chat || chat === window.__whatswebClosedChatNode) return;
+    observer.disconnect();
+    window.__whatswebClosedChatNode = chat;
+    observer.observe(chat, { childList: true, subtree: true });
+    if (chat.parentElement) observer.observe(chat.parentElement, { childList: true });
+  }
+
+  function statusComposerNode() {
+    return document.querySelector("[aria-label='Close status posting view']")
+      || document.querySelector("[data-testid='rich-text-input-body']");
+  }
+
+  function statusEmptyDrawer() {
+    var empty = document.querySelector("[data-testid='empty-state-drawer']");
+    if (!empty) return null;
+    var box = empty.getBoundingClientRect();
+    if (box.width < 40 || box.height < 40) return null;
+    return empty;
+  }
+
+  function clearStatusLift() {
+    var lifted = document.querySelectorAll("[data-whatsweb-status-lift]");
+    for (var i = 0; i < lifted.length; i++) {
+      lifted[i].style.removeProperty("z-index");
+      delete lifted[i].dataset.whatswebStatusLift;
+    }
+  }
+
+  // Status posting opens in WhatsApp's media layer at z-index 600. The filled
+  // mid drawer that holds Share statuses sits at 1100, so the composer opens
+  // underneath and the tap looks like it did nothing.
+  function liftStatusComposer() {
+    var start = statusComposerNode();
+    if (!start) {
+      clearStatusLift();
+      delete document.documentElement.dataset.whatswebStatusComposer;
+      return;
+    }
+    document.documentElement.dataset.whatswebStatusComposer = "1";
+    var keep = [];
+    var node = start;
+    while (node && node !== document.body && node !== document.documentElement) {
+      var z = parseInt(window.getComputedStyle(node).zIndex, 10);
+      if (z > 0 && z < 1200) {
+        node.dataset.whatswebStatusLift = "1";
+        keep.push(node);
+      }
+      node = node.parentElement;
+    }
+    var lifted = document.querySelectorAll("[data-whatsweb-status-lift]");
+    for (var i = 0; i < lifted.length; i++) {
+      if (keep.indexOf(lifted[i]) !== -1) continue;
+      lifted[i].style.removeProperty("z-index");
+      delete lifted[i].dataset.whatswebStatusLift;
+    }
+  }
+
+  function closeStatusComposer() {
+    var close = document.querySelector("[aria-label='Close status posting view']");
+    if (!close) return false;
+    close.click();
+    return true;
+  }
+
+  function closeMidDrawer() {
+    try {
+      if (typeof require !== "function") return false;
+      var mod = require("WAWebDrawerManager");
+      var mgr = mod && (mod.DrawerManager || (mod.default && mod.default.DrawerManager) || mod.default || mod);
+      if (!mgr || typeof mgr.closeDrawerMid !== "function") return false;
+      mgr.closeDrawerMid();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function closeStatusEmpty() {
+    if (!statusEmptyDrawer() || statusComposerNode()) return false;
+    return closeMidDrawer();
+  }
+
+  function ensureStatusBack() {
+    var button = document.getElementById("whatsweb-status-back");
+    if (button) return button;
+    var host = document.getElementById("app") || document.body;
+    if (!host) return null;
+    button = document.createElement("button");
+    button.id = "whatsweb-status-back";
+    button.type = "button";
+    button.setAttribute("aria-label", "Back");
+    button.innerHTML = "<svg width='24' height='24' viewBox='0 0 24 24' aria-hidden='true'><path fill='currentColor' d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/></svg>";
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (window.whatswebBack) window.whatswebBack();
+    });
+    host.appendChild(button);
+    return button;
+  }
+
+  function placeStatusBack() {
+    var show = !!(window.__whatswebPhone && statusEmptyDrawer() && !statusComposerNode());
+    if (show) document.documentElement.dataset.whatswebStatusEmpty = "1";
+    else delete document.documentElement.dataset.whatswebStatusEmpty;
+    if (!window.__whatswebPhone) {
+      var existing = document.getElementById("whatsweb-status-back");
+      if (existing) existing.remove();
+      return;
+    }
+    if (show) ensureStatusBack();
+  }
+
+  function clearStatusComposerChrome() {
+    var nodes = document.querySelectorAll("[data-whatsweb-status-chrome]");
+    for (var i = 0; i < nodes.length; i++) {
+      clearShift(nodes[i]);
+      delete nodes[i].dataset.whatswebStatusChrome;
+    }
+  }
+
+  // The text-status header parks Palette against the right edge, under the
+  // app settings gear. Shift that cluster left until it clears the gear.
+  function placeStatusComposerChrome() {
+    var close = document.querySelector("[aria-label='Close status posting view']");
+    if (!window.__whatswebPhone || !close) {
+      clearStatusComposerChrome();
+      reportComposer(false);
+      return;
+    }
+    reportComposer(true);
+    var buttons = [];
+    var found = document.querySelectorAll("button, [role='button']");
+    var rightmost = 0;
+    for (var i = 0; i < found.length; i++) {
+      if (found[i] === close || close.contains(found[i]) || found[i].contains(close)) continue;
+      if (found[i].closest && found[i].closest("#whatsweb-tabbar, #whatsweb-status-back")) continue;
+      var rect = found[i].getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8 || rect.top > 80 || rect.bottom < 0) continue;
+      if (rect.left < window.innerWidth * 0.35) continue;
+      buttons.push(found[i]);
+      if (rect.right > rightmost) rightmost = rect.right;
+    }
+    if (!buttons.length) {
+      clearStatusComposerChrome();
+      return;
+    }
+    var marked = document.querySelectorAll("[data-whatsweb-status-chrome]");
+    for (var m = 0; m < marked.length; m++) {
+      if (buttons.indexOf(marked[m]) !== -1) continue;
+      clearShift(marked[m]);
+      delete marked[m].dataset.whatswebStatusChrome;
+    }
+    var target = window.innerWidth - 56;
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].dataset.whatswebStatusChrome = "1";
+      var shift = target - rightmost;
+      if (Math.abs(shift) < 0.5) continue;
+      setShift(buttons[b], readTranslateX(buttons[b]) + shift);
+    }
+  }
+
   function apply() {
+    liftStatusComposer();
+    placeStatusBack();
+    placeStatusComposerChrome();
     fitDialogs();
     placeCallChrome();
     hideDownloadBanner();
@@ -1948,11 +2601,13 @@
     hideNavTips();
     hideChatCalls();
     placeBackRoom();
+    syncClosedChat();
     var found = companionPanes();
     if (!found) {
       if (document.getElementById("pane-side")) {
         reportSession();
         reportCover(false);
+        reportComposer(false);
         return;
       }
       clearBottomNav();
@@ -1967,6 +2622,7 @@
       reportSession();
       reportPane();
       reportCover(false);
+      reportComposer(false);
       return;
     }
     clearLoginFit();
@@ -1980,9 +2636,16 @@
     reportSession();
     if (window.__whatswebPhone) {
       fitOverlay();
+      fitProfileDrawer();
+      placeMidDrawerRoom();
       watchPage();
+      watchStatusComposer();
+      watchClosedChat();
     } else clearOverlay();
-    if (!window.__whatswebPhone) reportCover(false);
+    if (!window.__whatswebPhone) {
+      reportCover(false);
+      reportComposer(false);
+    }
   }
 
   function revealChat() {
@@ -2023,8 +2686,10 @@
   document.addEventListener("click", function (event) {
     if (!window.__whatswebPhone) return;
     if (personInChat(event.target) && !visibleDrawer("drawer-right")) armPersonInfo();
+    followClosedChat();
     window.setTimeout(function () {
       if (!window.__whatswebPhone) return;
+      syncClosedChat();
       fitOverlay();
       fitDialogs();
     }, 300);
@@ -2067,6 +2732,9 @@
   window.whatswebBack = function () {
     if (!window.__whatswebPhone) return false;
     delete document.documentElement.dataset.opening;
+    if (closeAdvertiseModal()) return true;
+    if (closeStatusComposer()) return true;
+    if (closeStatusEmpty()) return true;
     if (closeInfoDrawer()) return true;
     if (document.documentElement.dataset.pane === "chat") {
       document.documentElement.dataset.pane = "list";

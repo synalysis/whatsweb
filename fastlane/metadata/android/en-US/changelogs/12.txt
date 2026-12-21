@@ -1,0 +1,1 @@
+Renamed to ChatPair, with a new icon. The phone layout keeps settings, chat actions, search, export, profile, and status screens usable on a small screen. Close chat returns to the list, and the new-chat button stays in place.

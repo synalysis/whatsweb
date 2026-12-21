@@ -3,6 +3,7 @@ package com.synalysis.whatsweb.web
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -61,6 +62,7 @@ private class GeckoCompanionPage(
     private val hideAi: () -> Boolean,
     textZoom: Int,
 ) : CompanionPage {
+    private val hostContext = context
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private val sessionBridge = SessionBridge(state)
@@ -80,6 +82,7 @@ private class GeckoCompanionPage(
     private var nextId = 1
     private val pending = HashMap<Int, (String) -> Unit>()
     private var currentUrl: String? = null
+    private val popupSessions = mutableListOf<GeckoSession>()
     private val portDelegate = object : WebExtension.PortDelegate {
         override fun onPortMessage(message: Any, port: WebExtension.Port) {
             val json = message as? JSONObject ?: return
@@ -245,22 +248,41 @@ private class GeckoCompanionPage(
                 session: GeckoSession,
                 request: GeckoSession.NavigationDelegate.LoadRequest,
             ): GeckoResult<AllowOrDeny> {
-                return when (val route = LinkRouter.route(request.uri, request.isRedirect)) {
-                    LinkRouter.Route.Stay -> GeckoResult.allow()
-                    is LinkRouter.Route.Translate -> {
-                        session.loadUri(route.url)
-                        GeckoResult.deny()
-                    }
-                    is LinkRouter.Route.External -> {
-                        host.openExternal(route.url)
-                        GeckoResult.deny()
-                    }
-                    LinkRouter.Route.Recover -> {
-                        session.loadUri(LinkRouter.HOME)
-                        GeckoResult.deny()
-                    }
-                    LinkRouter.Route.Drop -> GeckoResult.deny()
+                if (request.target == GeckoSession.NavigationDelegate.TARGET_WINDOW_NEW) {
+                    openRoutedUrl(request.uri)
+                    return GeckoResult.deny()
                 }
+                return routeMainFrame(session, request.uri, request.isRedirect)
+            }
+
+            override fun onNewSession(session: GeckoSession, uri: String): GeckoResult<GeckoSession> {
+                if (uri.isNotBlank() && uri != "about:blank") {
+                    openRoutedUrl(uri)
+                    return GeckoResult.fromValue(null)
+                }
+                return GeckoResult.fromValue(capturePopupUrl())
+            }
+        }
+        session.promptDelegate = object : GeckoSession.PromptDelegate {
+            override fun onFilePrompt(
+                session: GeckoSession,
+                prompt: GeckoSession.PromptDelegate.FilePrompt,
+            ): GeckoResult<GeckoSession.PromptDelegate.PromptResponse> {
+                val result = GeckoResult<GeckoSession.PromptDelegate.PromptResponse>()
+                main.post {
+                    host.openPickedFiles(
+                        prompt.mimeTypes,
+                        prompt.type == GeckoSession.PromptDelegate.FilePrompt.Type.MULTIPLE,
+                    ) { uris ->
+                        val picked = uris?.filter { it != Uri.EMPTY }?.toTypedArray()
+                        if (picked.isNullOrEmpty()) {
+                            result.complete(prompt.dismiss())
+                        } else {
+                            result.complete(prompt.confirm(hostContext, picked))
+                        }
+                    }
+                }
+                return result
             }
         }
         session.open(runtime)
@@ -424,6 +446,75 @@ private class GeckoCompanionPage(
                 )
             }
         }, { })
+    }
+
+    private fun routeMainFrame(
+        session: GeckoSession,
+        uri: String,
+        redirect: Boolean,
+    ): GeckoResult<AllowOrDeny> {
+        return when (val route = LinkRouter.route(uri, redirect)) {
+            LinkRouter.Route.Stay -> GeckoResult.allow()
+            is LinkRouter.Route.Translate -> {
+                session.loadUri(route.url)
+                GeckoResult.deny()
+            }
+            is LinkRouter.Route.External -> {
+                host.openExternal(route.url)
+                GeckoResult.deny()
+            }
+            LinkRouter.Route.Recover -> {
+                session.loadUri(LinkRouter.HOME)
+                GeckoResult.deny()
+            }
+            LinkRouter.Route.Drop -> GeckoResult.deny()
+        }
+    }
+
+    private var lastPopupUrl: String? = null
+    private var lastPopupAt = 0L
+
+    private fun openRoutedUrl(uri: String) {
+        main.post {
+            val now = android.os.SystemClock.uptimeMillis()
+            if (uri == lastPopupUrl && now - lastPopupAt < 1500) return@post
+            lastPopupUrl = uri
+            lastPopupAt = now
+            when (val route = LinkRouter.route(uri)) {
+                LinkRouter.Route.Stay -> session.loadUri(uri)
+                is LinkRouter.Route.Translate -> session.loadUri(route.url)
+                is LinkRouter.Route.External -> host.openExternal(route.url)
+                LinkRouter.Route.Recover -> session.loadUri(LinkRouter.HOME)
+                LinkRouter.Route.Drop -> Unit
+            }
+        }
+    }
+
+    private fun capturePopupUrl(): GeckoSession {
+        val popup = GeckoSession()
+        popupSessions.add(popup)
+        var finished = false
+        fun finish(url: String?) {
+            if (finished) return
+            finished = true
+            if (!url.isNullOrBlank() && url != "about:blank") openRoutedUrl(url)
+            main.post {
+                popup.close()
+                popupSessions.remove(popup)
+            }
+        }
+        popup.navigationDelegate = object : GeckoSession.NavigationDelegate {
+            override fun onLoadRequest(
+                session: GeckoSession,
+                request: GeckoSession.NavigationDelegate.LoadRequest,
+            ): GeckoResult<AllowOrDeny> {
+                finish(request.uri)
+                return GeckoResult.deny()
+            }
+        }
+        popup.open(runtime)
+        main.postDelayed({ finish(null) }, 10_000)
+        return popup
     }
 
     private fun pushLayout(force: Boolean = false) {

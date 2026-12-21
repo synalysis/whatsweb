@@ -221,6 +221,10 @@ class HostMessagesTest {
             HostMessages.Message.Cover(true),
             HostMessages.parse("""{"type":"cover","open":true}"""),
         )
+        assertEquals(
+            HostMessages.Message.Composer(true),
+            HostMessages.parse("""{"type":"composer","open":true}"""),
+        )
         assertEquals(HostMessages.Message.Session(false), HostMessages.parse("""{"type":"session","linked":false}"""))
         assertEquals(HostMessages.Message.Self("15551234567"), HostMessages.parse("""{"type":"self","phone":"15551234567"}"""))
         assertEquals(HostMessages.Message.Self(""), HostMessages.parse("""{"type":"self","phone":""}"""))

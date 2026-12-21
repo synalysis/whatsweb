@@ -6,6 +6,7 @@ internal object HostMessages {
     sealed interface Message {
         data class Pane(val pane: String) : Message
         data class Cover(val open: Boolean) : Message
+        data class Composer(val open: Boolean) : Message
         data class Session(val linked: Boolean) : Message
         data class Self(val phone: String) : Message
         data class Call(val active: Boolean) : Message
@@ -26,6 +27,11 @@ internal object HostMessages {
             "cover" -> when (fields["open"]) {
                 "true" -> Message.Cover(true)
                 "false" -> Message.Cover(false)
+                else -> null
+            }
+            "composer" -> when (fields["open"]) {
+                "true" -> Message.Composer(true)
+                "false" -> Message.Composer(false)
                 else -> null
             }
             "session" -> when (fields["linked"]) {

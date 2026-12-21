@@ -67,6 +67,7 @@ class MainActivity : AppCompatActivity() {
     private val mainThread = Handler(Looper.getMainLooper())
 
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
+    private var uploadPicked: ((Array<Uri>?) -> Unit)? = null
     private var activityResult: Pair<(Intent) -> Unit, () -> Unit>? = null
     private var permissionsOpen = true
     private val permissionQueue = ArrayDeque<PermissionWait>()
@@ -80,9 +81,7 @@ class MainActivity : AppCompatActivity() {
     private val fileChooser = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        val uris = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
-        uploadCallback?.onReceiveValue(uris)
-        uploadCallback = null
+        finishUpload(WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data))
     }
 
     private val intentSender = registerForActivityResult(
@@ -121,6 +120,7 @@ class MainActivity : AppCompatActivity() {
         host = WebHost(
             openExternal = ::openExternal,
             openFileChooser = ::openFileChooser,
+            openPickedFiles = ::openPickedFiles,
             requestWebPermissions = ::requestWebPermissions,
             requestCapture = ::requestCapture,
             startForResult = ::startForResult,
@@ -220,8 +220,7 @@ class MainActivity : AppCompatActivity() {
         permissionsOpen = false
         val pending = permissionQueue.toList()
         permissionQueue.clear()
-        uploadCallback?.onReceiveValue(null)
-        uploadCallback = null
+        finishUpload(null)
         activityResult?.second?.invoke()
         activityResult = null
         webSlot.destroyCurrent()
@@ -359,22 +358,53 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun finishUpload(uris: Array<Uri>?) {
+        uploadCallback?.onReceiveValue(uris)
+        uploadCallback = null
+        uploadPicked?.invoke(uris)
+        uploadPicked = null
+    }
+
+    private fun launchFileChooser(intent: Intent) {
+        try {
+            fileChooser.launch(intent)
+        } catch (_: ActivityNotFoundException) {
+            finishUpload(null)
+        }
+    }
+
     private fun openFileChooser(
         callback: ValueCallback<Array<Uri>>?,
         params: WebChromeClient.FileChooserParams?,
     ) {
-        uploadCallback?.onReceiveValue(null)
+        finishUpload(null)
         uploadCallback = callback
         val intent = params?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
         }
-        try {
-            fileChooser.launch(intent)
-        } catch (_: ActivityNotFoundException) {
-            uploadCallback?.onReceiveValue(null)
-            uploadCallback = null
+        launchFileChooser(intent)
+    }
+
+    private fun openPickedFiles(
+        mimeTypes: Array<String>?,
+        multiple: Boolean,
+        onPicked: (Array<Uri>?) -> Unit,
+    ) {
+        finishUpload(null)
+        uploadPicked = onPicked
+        val types = mimeTypes?.map { it.trim() }?.filter { it.isNotEmpty() }?.toTypedArray()
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = when {
+                types.isNullOrEmpty() -> "*/*"
+                types.size == 1 -> types[0]
+                else -> "*/*"
+            }
+            if (types != null && types.size > 1) putExtra(Intent.EXTRA_MIME_TYPES, types)
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, multiple)
         }
+        launchFileChooser(intent)
     }
 
     private fun requestWebPermissions(request: PermissionRequest, grant: Array<String>) {
